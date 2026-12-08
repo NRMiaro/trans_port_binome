@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Model;
 
 use PDO;
 
@@ -32,6 +32,18 @@ class DepartModel
         );
 
         $stmt->execute(['id' => $idItineraire]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function findAllDisponiblesByItineraire(int $idItineraire){
+        $stmt = $this->db->prepare(
+            "SELECT * FROM depart WHERE id_itineraire = :id
+            WHERE date_depart >= :date"
+        );
+        $stmt->execute([
+            'id' => $idItineraire,
+            'date' => date('Y-m-d')
+        ]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
