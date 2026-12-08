@@ -1,8 +1,9 @@
 </main>
+
 <footer class="site-footer">
     <div class="footer-inner">
-        <span>© <?= date('Y') ?> MonBudget</span>
-        <span>Gérez votre budget en toute simplicité.</span>
+        <span>Gare Brousse — Gestion des départs et réservations</span>
+        <span class="footer-tech">SQLite · depart / itineraire / vehicule / reservation</span>
     </div>
 </footer>
 </body>
