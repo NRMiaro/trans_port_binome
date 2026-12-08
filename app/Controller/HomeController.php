@@ -31,7 +31,7 @@ class HomeController
 
     public function index(): void
     {
-        $this->app->render('welcome', [
+        $this->app->render('depart.php', [
             'message' => "Bonjour lesy Zax ah"
         ]);
     }

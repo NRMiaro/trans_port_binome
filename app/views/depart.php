@@ -2,6 +2,8 @@
 $pageTitle = 'Liste des départs';
 require __DIR__ . '/includes/header.php';
 
+
+
 /*
  * Données statiques de démonstration.
  * Tu pourras remplacer ce tableau par les résultats de ta base SQLite.
@@ -124,9 +126,6 @@ $departs = [
                     <tr>
                         <th>Départ</th>
                         <th>Itinéraire</th>
-                        <th>Véhicule</th>
-                        <th>Tarif unitaire</th>
-                        <th>Places</th>
                         <th class="action-column">Action</th>
                     </tr>
                 </thead>
@@ -139,14 +138,6 @@ $departs = [
                         </td>
                         <td class="route-cell">
                             <strong><?= htmlspecialchars($depart['depart']) ?> <span>→</span> <?= htmlspecialchars($depart['arrivee']) ?></strong>
-                        </td>
-                        <td class="vehicle-cell"><?= htmlspecialchars($depart['vehicule']) ?></td>
-                        <td class="fare-cell"><?= htmlspecialchars($depart['tarif']) ?></td>
-                        <td class="seats-cell">
-                            <span class="seat-number"><?= $depart['places'] ?> / <?= $depart['capacite'] ?></span>
-                            <span class="availability <?= htmlspecialchars($depart['statut_class']) ?>">
-                                <i></i><?= htmlspecialchars($depart['statut']) ?>
-                            </span>
                         </td>
                         <td class="action-column">
                             <a class="detail-button" href="detail-depart.php">Voir le détail</a>
