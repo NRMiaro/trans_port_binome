@@ -1,14 +1,17 @@
 <?php
 
-namespace App\Models;
+namespace App\Model;
 
+use Flight;
 use PDO;
 
 class ItineraireModel
 {
+    private PDO $db;
     public function __construct(
-        private PDO $db
-    ) {}
+    ) {
+        $this->db = Flight::db();
+    }
 
     public function findAll(): array
     {
@@ -46,4 +49,12 @@ class ItineraireModel
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function debugDatabase(): void
+{
+    $stmt = $this->db->query("PRAGMA database_list");
+
+    var_dump($stmt->fetchAll(PDO::FETCH_ASSOC));
+}
+
 }
