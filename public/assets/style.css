@@ -544,3 +544,135 @@ tbody tr:last-child td {
     padding: 15px 0;
   }
 }
+
+
+/* =========================
+   PAGE 404
+========================= */
+
+.not-found-page {
+  min-height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.not-found-content {
+  width: 100%;
+  max-width: 520px;
+  padding: 45px 35px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+/* Illustration 404 */
+
+.not-found-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.not-found-illustration > span {
+  font-family: "Manrope", sans-serif;
+  font-size: 100px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary);
+  letter-spacing: -7px;
+}
+
+.not-found-circle {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #faedf1;
+  color: var(--primary);
+  font-family: "Manrope", sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+/* Textes */
+
+.not-found-content h1 {
+  font-size: 26px;
+  margin: 10px 0 12px;
+}
+
+.not-found-description {
+  max-width: 390px;
+  margin: 0 auto;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Boutons */
+
+.not-found-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.not-found-actions .button {
+  gap: 8px;
+}
+
+/* Footer de la carte */
+
+.not-found-footer {
+  margin-top: 35px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 560px) {
+
+  .not-found-page {
+    min-height: 500px;
+    padding: 25px 10px;
+  }
+
+  .not-found-content {
+    padding: 35px 20px;
+  }
+
+  .not-found-illustration > span {
+    font-size: 75px;
+  }
+
+  .not-found-circle {
+    width: 60px;
+    height: 60px;
+    font-size: 30px;
+  }
+
+  .not-found-content h1 {
+    font-size: 22px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+  }
+
+  .not-found-actions .button {
+    width: 100%;
+  }
+}
