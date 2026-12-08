@@ -29,7 +29,7 @@ class ReservationModel {
     public function findAllByDepart(int $idDepart){
         $stmt = $this->db->prepare(
             "SELECT * FROM reservation WHERE id_depart = :id"
-        );)
+        );
 
         $stmt->execute(['id' => $idDepart]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
