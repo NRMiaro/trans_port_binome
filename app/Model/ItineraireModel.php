@@ -7,11 +7,9 @@ use PDO;
 
 class ItineraireModel
 {
-    private PDO $db;
     public function __construct(
-    ) {
-        $this->db = Flight::db();
-    }
+        private PDO $db
+    ) {}
 
     public function findAll(): array
     {
