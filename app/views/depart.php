@@ -88,6 +88,7 @@ $departs = [
         'statut_class' => 'available'
     ],
 ];
+
 ?>
 
 <section class="depart-list-page">

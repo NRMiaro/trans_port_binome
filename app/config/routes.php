@@ -17,4 +17,6 @@ use flight\net\Router;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [ItineraireController::class, 'listeItineraire']);
+    $router->get('/detail/itineraire/@id', [ItineraireController::class, 'listeTrajetItineraire']);
 }, [SecurityHeadersMiddleware::class]);
+
