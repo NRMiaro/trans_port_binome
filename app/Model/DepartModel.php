@@ -26,18 +26,20 @@ class DepartModel
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function findAllByItineraire(int $idItineraire){
-        $stmt = $this->db->prepare(
-            "SELECT * FROM depart WHERE id_itineraire = :id"
-        );
+public function findAllByItineraire(int $idItineraire): array
+{
+    $stmt = $this->db->prepare(
+        "SELECT * FROM v_itineraire_depart WHERE id_itineraire = :id"
+    );
 
-        $stmt->execute(['id' => $idItineraire]);
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
+    $stmt->execute(['id' => $idItineraire]);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
     public function findAllDisponiblesByItineraire(int $idItineraire){
         $stmt = $this->db->prepare(
-            "SELECT * FROM depart WHERE id_itineraire = :id
+            "SELECT * FROM depart WHERE v_itineraire_depart = :id
             WHERE date_depart >= :date"
         );
         $stmt->execute([

@@ -13,9 +13,9 @@
         } 
 
         public function listeTrajetItineraire($id){
-            $id_itineraire = (int)$id ; 
-            $itineraire = new ItineraireModel(Flight::db());
-            $trajet = $itineraire->findById($id_itineraire);
+            $id_itineraire = (int) $id ; 
+            $depart = new DepartModel(Flight::db());
+            $trajet = $depart->findAllByItineraire($id_itineraire);
             Flight::render('trajet/trajet.php',['trajet' => $trajet]);
         }
     }
