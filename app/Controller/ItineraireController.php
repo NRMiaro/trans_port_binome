@@ -9,7 +9,8 @@
             $itineraire = new ItineraireModel(Flight::db());
 
             $iti = $itineraire->findAll(); 
-            Flight::render('itineraire/Itineaire.php', ['itineraire' => $iti]);
+            $data = ['itineraires' => $iti, 'recherche' => ''];
+            Flight::render('itineraire/index.php', $data);
         } 
 
         public function listeTrajetItineraire($id){
