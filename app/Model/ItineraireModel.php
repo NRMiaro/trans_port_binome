@@ -15,14 +15,14 @@ class ItineraireModel
 
     public function findAll(): array
     {
-        $stmt = $this->db->query("SELECT * FROM itineraire");
+        $stmt = $this->db->query("SELECT * FROM v_lieux_itineraire");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function findById(int $id): array|false
     {
         $stmt = $this->db->prepare(
-            "SELECT * FROM itineraire WHERE id_itineraire = :id"
+            "SELECT * FROM v_lieux_itineraire WHERE id_itineraire = :id"
         );
 
         $stmt->execute(['id' => $id]);
