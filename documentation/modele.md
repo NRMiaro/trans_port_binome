@@ -110,8 +110,6 @@ Le prix actuel d'un itinéraire est la ligne avec la `date_application` la plus 
 
 3. **Prix figé** : à la création d'une réservation, on copie le prix en vigueur dans `prix_unitaire`. Un changement de tarif ultérieur ne modifie pas les anciennes réservations.
 
-4. **Annulation** plutôt que suppression d'une réservation : passer `statut` à `annulee` (**à décider, à justifier dans la note de recherche**).
-
 5. **Suppression d'un client** : refusée s'il a des réservations (**à décider**).
 
 6. SQLite n'applique pas les clés étrangères par défaut : exécuter `PRAGMA foreign_keys = ON` à chaque connexion (**à vérifier dans `DatabaseFactory`**).
