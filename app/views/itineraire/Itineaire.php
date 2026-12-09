@@ -12,7 +12,7 @@ var_dump($liste_itineraire);
 <body>
     <h1>Liste des itineraire</h1>
     <?php    foreach($liste_itineraire as $itineraire){ ?>
-        <p><a href="detail/itineraire/id=<?=$itineraire['id_itineraire'] ?>"><?= $itineraire['lieu_depart'] ?> -><?= $itineraire['lieu_arrivee'] ?> </a></p>
+        <p><a href="detail/itineraire/<?=$itineraire['id_itineraire'] ?>"><?= $itineraire['lieu_depart'] ?> -><?= $itineraire['lieu_arrivee'] ?> </a></p>
     <?php } ?>
 
 </body>
