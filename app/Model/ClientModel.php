@@ -11,20 +11,20 @@ class ClientModel
 
     public function findAll(): array
     {
-        $stmt = $this->db->query("SELECT * FROM  client");
+        $stmt = $this->db->prepare("SELECT * FROM  client");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function findById($id_client)
     {
-        $stmt = $this->db->query("SELECT * FROM  client WHERE id_client= :id");
+        $stmt = $this->db->prepare("SELECT * FROM  client WHERE id_client= :id");
         $stmt->execute(['id' => $id_client]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function findByTelephone($tel)
     {
-        $stmt = $this->db->query("SELECT * FROM  client WHERE telephone= ':telephone'");
+        $stmt = $this->db->prepare("SELECT * FROM  client WHERE telephone= ':telephone'");
         $stmt->execute(['telephone' => $tel]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -41,6 +41,6 @@ class ClientModel
             'telephone' => $tel
         ]);
     }
-    
+
 }
 ?>
