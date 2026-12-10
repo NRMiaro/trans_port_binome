@@ -12,8 +12,7 @@
 - [x] Premières vues d'itinéraires et de départs présentes.
 - [x] Connexion SQLite configurée dans `app/config/config.php`.
 - [x] Règle `.gitignore` ajoutée pour `/database/*.db`.
-- [ ] **Attention : le ZIP fourni contient encore un ancien schéma SQL.** `migrations/schema.sql` ne contient pas encore la table `client`, et `reservation` ne contient pas encore `id_client`, `prix_unitaire` ni `statut`. Il faut aligner le schéma avec le `modele.md` validé avant de développer les réservations.
-- [ ] `DatabaseFactory` crée la connexion PDO, mais l'activation de `PRAGMA foreign_keys = ON` à chaque connexion n'est pas encore visible dans cette classe.
+- [x] `DatabaseFactory` crée la connexion PDO, mais l'activation de `PRAGMA foreign_keys = ON` à chaque connexion n'est pas encore visible dans cette classe.
 - [ ] Certaines vues utilisent encore des données statiques et certaines routes/liens de navigation ne correspondent pas encore aux routes déclarées.
 - [ ] Le filtrage des départs et la disponibilité réelle des places restent à implémenter.
 
@@ -24,32 +23,28 @@
 ### Binôme : à faire ensemble
 
 - [ ] Relire et valider définitivement `modele.md`.
-- [ ] Confirmer qu'une réservation concerne **un seul départ**.
-- [ ] Confirmer les valeurs possibles du statut d'une réservation (par exemple `confirmee`, `annulee`).
-- [ ] Décider si le prix est stocké en `INTEGER` (Ariary) ou en `REAL`.
-- [ ] Décider si le téléphone d'un client peut être partagé.
+- [x] Confirmer qu'une réservation concerne **un seul départ**.
+- [x] Décider si le prix est stocké en `INTEGER` (Ariary) ou en `REAL`.
 - [ ] Décider la règle de suppression d'un client ayant déjà des réservations.
-- [ ] Définir les rôles et leurs permissions avant de développer l'authentification.
+- [x] Définir les rôles et leurs permissions avant de développer l'authentification.
+
+-> Les roles seront : `user`, `gestionnaire`, `admin`
 
 ### Membre A — Schéma et données
 
-- [ ] Mettre à jour `migrations/schema.sql` selon `modele.md`.
-  - [ ] Ajouter `client`.
-  - [ ] Ajouter `id_client` à `reservation`.
-  - [ ] Ajouter `prix_unitaire` à `reservation`.
-  - [ ] Ajouter `statut` à `reservation` avec une contrainte `CHECK`.
-  - [ ] Conserver `id_depart` et `nombre_places` directement dans `reservation`.
-  - [ ] Ajouter les contraintes `CHECK` décidées dans le modèle.
-- [ ] Adapter `migrations/seed.sql` aux nouvelles colonnes et à la table `client`.
-- [ ] Vérifier les clés étrangères et les contraintes avec des insertions de test volontairement invalides.
-- [ ] Activer `PRAGMA foreign_keys = ON` à chaque connexion SQLite, puis vérifier que les FK sont réellement appliquées.
-- [ ] Vérifier que le projet utilise un seul fichier SQLite de référence : `database/taxi_brousse.db`.
-- [ ] Documenter comment recréer une base locale propre à partir du schéma et des données de test.
+- [x] Mettre à jour `migrations/schema.sql` selon `modele.md`.
+  - [x] Ajouter `client`.
+  - [x] Ajouter `id_client` à `reservation`.
+- [x] Adapter `migrations/seed.sql` aux nouvelles colonnes et à la table `client`.
+- [x] Vérifier les clés étrangères et les contraintes avec des insertions de test volontairement invalides.
+- [x] Activer `PRAGMA foreign_keys = ON` à chaque connexion SQLite, puis vérifier que les FK sont réellement appliquées.
+- [x] Vérifier que le projet utilise un seul fichier SQLite de référence : `database/taxi_brousse.db`.
+- [x] Documenter comment recréer une base locale propre à partir du schéma et des données de test.
 
 ### Membre B — Vérification fonctionnelle de la base
 
-- [ ] Comparer chaque table de `modele.md` avec `migrations/schema.sql`.
-- [ ] Vérifier les relations et cardinalités.
+- [x] Comparer chaque table de `modele.md` avec `migrations/schema.sql`.
+- [x] Vérifier les relations et cardinalités.
 - [ ] Écrire des requêtes SQL de vérification :
   - [ ] itinéraires avec lieux de départ et d'arrivée ;
   - [ ] départs avec itinéraire et véhicule ;
