@@ -125,8 +125,8 @@
 
 - [x] Créer `ClientModel`.
 - [x] Prévoir la recherche d'un client par téléphone.
-- [ ] Créer les écrans/formulaires de consultation et de création d'un client.
-- [ ] Valider les champs côté serveur : nom et téléphone obligatoires.
+- [x] Créer les écrans/formulaires de consultation et de création d'un client.
+- [x] Valider les champs côté serveur : nom et téléphone obligatoires.
 - [ ] Appliquer la règle décidée pour les numéros partagés ou uniques.
 - [ ] Empêcher une suppression qui violerait la règle de conservation des réservations.
 
