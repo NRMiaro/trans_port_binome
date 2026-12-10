@@ -34,3 +34,8 @@ INSERT INTO client
 ('Izaia', '0383833838');
 
 -- tsy mbola asiana reservation
+
+-- depart test 
+INSERT INTO depart (id_vehicule, id_itineraire,date_depart)
+VALUES
+()

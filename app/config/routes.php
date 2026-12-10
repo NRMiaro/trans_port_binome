@@ -8,6 +8,7 @@
  * @var \App\Utils\Config $config
  */
 
+use App\Controller\ClientController;
 use App\Controller\HomeController;
 use App\Controller\ItineraireController;
 use App\Controller\PostController;
@@ -18,5 +19,7 @@ use flight\net\Router;
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [ItineraireController::class, 'listeItineraire']);
     $router->get('/detail/itineraire/@id', [ItineraireController::class, 'listeTrajetItineraire']);
+    $router->get('/formClient' , [ClientController::class , 'index']);
+    $router->post('/ajouter' , [ClientController::class , 'ajoutClient']);
 }, [SecurityHeadersMiddleware::class]);
 
