@@ -15,7 +15,7 @@ JOIN lieu l1
 JOIN lieu l2 
     ON i.id_lieu_arrivee = l2.id_lieu;
 
-
+-- Pour voir le nombre de place restante par itineraire
 CREATE VIEW v_place_restante_par_itineraire AS
 SELECT
     i.id_itineraire,
@@ -48,6 +48,8 @@ LEFT JOIN reservation r
 
 GROUP BY i.id_itineraire;
 
+
+-- Pour voir le nombre de place restante par depart 
 CREATE VIEW v_nombre_place_restante_par_depart AS
 SELECT
     d.id_depart,
