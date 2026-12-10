@@ -19,26 +19,37 @@ var_dump($client);
     <p>Date :<?= $dep['date_depart'] ?> </p>
     <p>Heure :<?= $dep['heure_depart'] ?> </p>
     <p>Place restante :<?= $dep['places_restantes'] ?> </p>
-    <form action="/reservation/ajouter" method="post">
+
+
+    <form action="/reservation/ajouter" method="POST">
+
+        <!-- Identifiant du départ -->
         <input type="hidden" name="id_depart" value="<?= $dep['id_depart'] ?>">
-        <label for="nombre">Nombre de place</label>
-        <input type="number" name="nombre" id="nombre" required>
 
-        <search><input type="search" name="recherche" id="recherche" placeholder="Rechercher un client"></search>
+        <!-- Nombre de places -->
+        <label for="nombre_places">Nombre de places :</label>
+        <input type="number" name="nombre_places" id="nombre_places" min="1" max="<?= $dep['places_restantes'] ?>"
+            required>
 
-        <label for="client">Client :</label>
-        <select name="client" id="client">
-            <?php foreach ($client as $c) { ?>
-                <option value="<?= $c['id_client'] ?>"><?= $c['nom'] ?></option>
-            <?php } ?>
+        <!-- Liste des clients -->
+        <label for="id_client">Client :</label>
+
+        <select name="id_client" id="id_client" required>
+            <option value="">Choisir un client</option>
+
+            <?php foreach ($client as $c): ?>
+                <option value="<?= $c['id_client'] ?>">
+                    <?= htmlspecialchars($c['nom']) ?>
+                </option>
+            <?php endforeach; ?>
+
         </select>
 
-        <label for="nouveau">Nouveau client ?</label>
-        <label for="nom">Nom :</label>
-        <input type="text" name="nom" id="nom" required>
-        <label for="telephone">Telephone :</label>
-        <input type="text" name="telephone" id="telephone" required>
+        <button type="submit">Réserver</button>
+
     </form>
+
+
 </body>
 
 </html>

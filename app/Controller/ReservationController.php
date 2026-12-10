@@ -2,6 +2,7 @@
 namespace App\Controller;
 use App\Model\ClientModel;
 use App\Model\DepartModel;
+use App\Model\ReservationModel;
 use App\Model\ItineraireModel;
 use Flight;
 
@@ -23,18 +24,52 @@ class ReservationController
         Flight::render('reservation/liste_depart.php', ['liste' => $liste]);
     }
 
-    public function formulaireReservation($id){
-        $id_depart  = (int) $id;
+    public function formulaireReservation($id)
+    {
+        $id_depart = (int) $id;
         $depart = new DepartModel(Flight::db());
         $liste = $depart->findById($id_depart);
 
         $client = new ClientModel(Flight::db());
-        $liste_client= $client->findAll();
+        $liste_client = $client->findAll();
 
-        Flight::render('reservation/formulaire.php',[
-            'depart'=>$liste ,
-            'liste'=>$liste_client
+        Flight::render('reservation/formulaire.php', [
+            'depart' => $liste,
+            'liste' => $liste_client
         ]);
+    }
+    public function ajouter()
+    {
+        // 1. Récupérer les données du formulaire
+        $data = Flight::request()->data;
+
+        $id_depart = (int) $data->id_depart;
+        $id_client = (int) $data->id_client;
+        $nombre_places = (int) $data->nombre_places;
+
+        try {
+
+            // 2. Créer une instance du modèle
+            $reservation = new ReservationModel(Flight::db());
+
+            // 3. Ajouter la réservation
+            $id_reservation = $reservation->ajouterReservation(
+                $id_client,
+                $id_depart,
+                $nombre_places,
+                date('Y-m-d H:i:s')
+            );
+
+            // 4. Afficher la confirmation
+            Flight::render('reservation/confirmation.php', [
+                'id_reservation' => $id_reservation
+            ]);
+
+        } catch (\Throwable $e) {
+
+            Flight::halt(400, $e->getMessage());
+
+        }
     }
 }
 ?>
