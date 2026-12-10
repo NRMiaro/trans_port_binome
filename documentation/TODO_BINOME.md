@@ -12,7 +12,6 @@
 - [x] Premières vues d'itinéraires et de départs présentes.
 - [x] Connexion SQLite configurée dans `app/config/config.php`.
 - [x] Règle `.gitignore` ajoutée pour `/database/*.db`.
-- [ ] **Attention : le ZIP fourni contient encore un ancien schéma SQL.** `migrations/schema.sql` ne contient pas encore la table `client`, et `reservation` ne contient pas encore `id_client`, `prix_unitaire` ni `statut`. Il faut aligner le schéma avec le `modele.md` validé avant de développer les réservations.
 - [ ] `DatabaseFactory` crée la connexion PDO, mais l'activation de `PRAGMA foreign_keys = ON` à chaque connexion n'est pas encore visible dans cette classe.
 - [ ] Certaines vues utilisent encore des données statiques et certaines routes/liens de navigation ne correspondent pas encore aux routes déclarées.
 - [ ] Le filtrage des départs et la disponibilité réelle des places restent à implémenter.
@@ -24,17 +23,18 @@
 ### Binôme : à faire ensemble
 
 - [ ] Relire et valider définitivement `modele.md`.
-- [ ] Confirmer qu'une réservation concerne **un seul départ**.
-- [ ] Confirmer les valeurs possibles du statut d'une réservation (par exemple `confirmee`, `annulee`).
-- [ ] Décider si le prix est stocké en `INTEGER` (Ariary) ou en `REAL`.
+- [x] Confirmer qu'une réservation concerne **un seul départ**.
+- [x] Décider si le prix est stocké en `INTEGER` (Ariary) ou en `REAL`.
 - [ ] Décider si le téléphone d'un client peut être partagé.
 - [ ] Décider la règle de suppression d'un client ayant déjà des réservations.
-- [ ] Définir les rôles et leurs permissions avant de développer l'authentification.
+- [x] Définir les rôles et leurs permissions avant de développer l'authentification.
+
+-> Les roles seront : `user`, `gestionnaire`, `admin`
 
 ### Membre A — Schéma et données
 
 - [ ] Mettre à jour `migrations/schema.sql` selon `modele.md`.
-  - [ ] Ajouter `client`.
+  - [] Ajouter `client`.
   - [ ] Ajouter `id_client` à `reservation`.
   - [ ] Ajouter `prix_unitaire` à `reservation`.
   - [ ] Ajouter `statut` à `reservation` avec une contrainte `CHECK`.
