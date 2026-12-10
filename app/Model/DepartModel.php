@@ -19,7 +19,7 @@ class DepartModel
     public function findById(int $id): array|false
     {
         $stmt = $this->db->prepare(
-            "SELECT * FROM depart WHERE id_depart = :id"
+            "SELECT * FROM v_detail_depart WHERE id_depart = :id"
         );
 
         $stmt->execute(['id' => $id]);
@@ -29,7 +29,7 @@ class DepartModel
 public function findAllByItineraire(int $idItineraire): array
 {
     $stmt = $this->db->prepare(
-        "SELECT * FROM v_itineraire_depart WHERE id_itineraire = :id"
+        "SELECT * FROM v_depart WHERE id_itineraire = :id"
     );
 
     $stmt->execute(['id' => $idItineraire]);
@@ -39,7 +39,7 @@ public function findAllByItineraire(int $idItineraire): array
 
     public function findAllDisponiblesByItineraire(int $idItineraire){
         $stmt = $this->db->prepare(
-            "SELECT * FROM depart WHERE v_itineraire_depart = :id
+            "SELECT * FROM depart WHERE v_depart = :id
             WHERE date_depart >= :date"
         );
         $stmt->execute([

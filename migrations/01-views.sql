@@ -5,8 +5,8 @@ ON i.id_lieu_depart = l1.id_lieu
 JOIN lieu l2 
 ON i.id_lieu_arrivee = l2.id_lieu;
 
-CREATE VIEW v_itineraire_depart as 
-SELECT i.id_itineraire as id_itineraire , l1.libelle as lieu_depart, l2.libelle as lieu_arrivee , d.date_depart 
+CREATE VIEW v_depart as 
+SELECT i.id_itineraire as id_itineraire , l1.libelle as lieu_depart, l2.libelle as lieu_arrivee , d.date_depart ,d.id_depart
 FROM depart d
 JOIN itineraire i 
     ON d.id_itineraire = i.id_itineraire
@@ -84,3 +84,42 @@ LEFT JOIN reservation r
     ON d.id_depart = r.id_depart
 
 GROUP BY d.id_depart;
+
+-- Detail d'un depart
+CREATE VIEW v_detail_depart AS
+SELECT
+    d.id_depart,
+    ld.libelle as lieu_depart,
+    la.libelle AS lieu_arriver,
+    v.libelle AS vehicule,
+    DATE(d.date_depart) AS date_depart,
+    TIME(d.date_depart) AS heure_depart,
+    v.nombre_place AS capacite,
+    COALESCE(SUM(r.nombre_places), 0) AS places_reservees,
+    v.nombre_place - COALESCE(SUM(r.nombre_places), 0)
+        AS places_restantes
+
+FROM depart d
+
+JOIN vehicule v
+    ON d.id_vehicule = v.id_vehicule
+
+JOIN itineraire i
+    ON d.id_itineraire = i.id_itineraire
+
+JOIN lieu ld
+    ON i.id_lieu_depart = ld.id_lieu
+
+JOIN lieu la
+    ON i.id_lieu_arrivee = la.id_lieu
+
+LEFT JOIN reservation r
+    ON d.id_depart = r.id_depart
+
+WHERE d.date_depart >= datetime('now')
+
+GROUP BY d.id_depart
+
+HAVING places_restantes > 0
+
+ORDER BY d.date_depart ASC;

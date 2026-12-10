@@ -26,7 +26,7 @@ var_dump($liste_depart);
                 <tr>
                     <td><?= $depart['lieu_depart'] ?> a <?= $depart['lieu_arrivee'] ?></td>
                     <td><?= $depart['date_depart'] ?></td>
-                    <td><button>Reserver</button></td>
+                    <td><a href="/reservation/depart/<?= $depart['id_depart'] ?>" >Reserver</a></td>
                 </tr>
             <?php } ?>
 
