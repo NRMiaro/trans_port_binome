@@ -28,5 +28,19 @@ class ClientModel
         $stmt->execute(['telephone' => $tel]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function ajoutClient($nom, $tel)
+    {
+        $stmt = $this->db->prepare(
+            "INSERT INTO client (nom, telephone) 
+         VALUES (:nom, :telephone)"
+        );
+
+        return $stmt->execute([
+            'nom' => $nom,
+            'telephone' => $tel
+        ]);
+    }
+    
 }
 ?>
