@@ -36,6 +36,35 @@ INSERT INTO client
 -- tsy mbola asiana reservation
 
 -- depart test 
-INSERT INTO depart (id_vehicule, id_itineraire,date_depart)
-VALUES
-()
+INSERT INTO depart (id_vehicule, id_itineraire, date_depart) VALUES
+-- Départs vers Antsirabe
+(1, 1, '2026-12-11 06:00:00'),
+(2, 1, '2026-12-11 08:00:00'),
+(3, 1, '2026-12-12 07:00:00'),
+
+-- Départs vers Toamasina
+(1, 2, '2026-12-11 05:00:00'),
+(2, 2, '2026-12-12 06:00:00'),
+(3, 2, '2026-12-13 07:00:00'),
+
+-- Départs vers Mahajanga
+(1, 3, '2026-12-11 04:00:00'),
+(2, 3, '2026-12-12 05:00:00'),
+(3, 3, '2026-12-13 06:00:00');
+
+
+
+INSERT INTO reservation
+(id_client, id_depart, nombre_places, date_reservation) VALUES
+
+-- Réservations de Miaro (id_client = 1)
+(1, 1, 2, '2026-12-09 10:00:00'),
+(1, 2, 1, '2026-12-09 11:00:00'),
+(1, 4, 3, '2026-12-09 14:00:00'),
+(1, 7, 2, '2026-12-10 08:00:00'),
+
+-- Réservations de Izaia (id_client = 2)
+(2, 1, 1, '2026-12-09 12:00:00'),
+(2, 3, 2, '2026-12-10 09:00:00'),
+(2, 5, 4, '2026-12-10 10:00:00'),
+(2, 8, 2, '2026-12-10 11:00:00');
