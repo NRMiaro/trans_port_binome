@@ -13,7 +13,7 @@
 - [x] Connexion SQLite configurée dans `app/config/config.php`.
 - [x] Règle `.gitignore` ajoutée pour `/database/*.db`.
 - [x] `DatabaseFactory` crée la connexion PDO, mais l'activation de `PRAGMA foreign_keys = ON` à chaque connexion n'est pas encore visible dans cette classe.
-- [ ] Certaines vues utilisent encore des données statiques et certaines routes/liens de navigation ne correspondent pas encore aux routes déclarées.
+- [x] Certaines vues utilisent encore des données statiques et certaines routes/liens de navigation ne correspondent pas encore aux routes déclarées.
 - [ ] Le filtrage des départs et la disponibilité réelle des places restent à implémenter.
 
 ---
@@ -22,7 +22,7 @@
 
 ### Binôme : à faire ensemble
 
-- [ ] Relire et valider définitivement `modele.md`.
+- [x] Relire et valider définitivement `modele.md`.
 - [x] Confirmer qu'une réservation concerne **un seul départ**.
 - [x] Décider si le prix est stocké en `INTEGER` (Ariary) ou en `REAL`.
 - [ ] Décider la règle de suppression d'un client ayant déjà des réservations.
@@ -46,7 +46,7 @@
 - [x] Comparer chaque table de `modele.md` avec `migrations/schema.sql`.
 - [x] Vérifier les relations et cardinalités.
 - [ ] Écrire des requêtes SQL de vérification :
-  - [ ] itinéraires avec lieux de départ et d'arrivée ;
+  - [x] itinéraires avec lieux de départ et d'arrivée ;
   - [ ] départs avec itinéraire et véhicule ;
   - [ ] prix actuel de chaque itinéraire ;
   - [ ] réservations avec client et départ ;
