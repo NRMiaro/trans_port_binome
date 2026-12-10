@@ -11,6 +11,7 @@
 use App\Controller\ClientController;
 use App\Controller\HomeController;
 use App\Controller\ItineraireController;
+use App\Controller\ReservationController;
 use App\Controller\PostController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
@@ -21,5 +22,7 @@ $router->group('', function (Router $router) use ($config) {
     $router->get('/detail/itineraire/@id', [ItineraireController::class, 'listeTrajetItineraire']);
     $router->get('/formClient' , [ClientController::class , 'index']);
     $router->post('/ajouter' , [ClientController::class , 'ajoutClient']);
+    $router->get('/reservation', [ReservationController::class , 'index']);
+    $router->get('/depart/@id', [ReservationController::class , 'liste_depart']);
 }, [SecurityHeadersMiddleware::class]);
 

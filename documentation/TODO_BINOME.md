@@ -132,8 +132,8 @@
 
 ### Membre B — Réservations
 
-- [ ] Compléter `ReservationModel`.
-- [ ] Créer `ReservationController`.
+- [X] Compléter `ReservationModel`.
+- [X] Créer `ReservationController`.
 - [ ] Créer le formulaire de réservation pour un départ.
 - [ ] Sélectionner un client existant ou créer un nouveau client selon le parcours retenu.
 - [ ] Récupérer le prix en vigueur au moment de la réservation et le copier dans `reservation.prix_unitaire`.

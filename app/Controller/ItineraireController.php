@@ -7,7 +7,6 @@
     class ItineraireController{
         public function listeItineraire(){
             $itineraire = new ItineraireModel(Flight::db());
-
             $iti = $itineraire->findAll(); 
             $data = ['itineraires' => $iti, 'recherche' => ''];
             Flight::render('itineraire/index.php', $data);

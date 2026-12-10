@@ -111,7 +111,7 @@ class ReservationModel {
 
             //  Ajouter la reservation
             $sql = "
-                INSERT INTO reservation
+                INSERT INTO reservation l'identi
                 (id_client, id_depart, nombre_places, date_reservation)
                 VALUES
                 (:id_client, :id_depart, :nombre_places, :date_reservation)
