@@ -3,7 +3,7 @@ namespace App\Controller;
 
 use Flight;
 
-class ConnextionController
+class ConnexionController
 {
     public function index()
     {
@@ -12,10 +12,7 @@ class ConnextionController
 
     public function deconnexion()
     {
-        $_SESSION = [];
-
-        session_destroy();
-
+        Flight::session()->destroy();
         Flight::redirect('/');
     }
 }
