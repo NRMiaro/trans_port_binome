@@ -24,8 +24,9 @@ $router->group('', function (Router $router) use ($config) {
     $router->post('/ajouter' , [ClientController::class , 'ajoutClient']);
     $router->get('/reservation', [ReservationController::class , 'index']);
     $router->get('/depart/@id', [ReservationController::class , 'liste_depart']);
+    $router->get('/reservation/recherche', [ReservationController::class , 'rechercher']);
     $router->get('/reservation/depart/@id', [ReservationController::class , 'formulaireReservation']);
-    $router->post(  '/reservation/ajouter',[ReservationController::class, 'ajouter']
+    $router->post( '/reservation/ajouter',[ReservationController::class, 'ajouter']
 );
 }, [SecurityHeadersMiddleware::class]);
 

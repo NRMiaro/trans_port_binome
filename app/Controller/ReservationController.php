@@ -40,7 +40,6 @@ class ReservationController
     }
     public function ajouter()
     {
-        // 1. Récupérer les données du formulaire
         $data = Flight::request()->data;
 
         $id_depart = (int) $data->id_depart;
@@ -49,10 +48,8 @@ class ReservationController
 
         try {
 
-            // 2. Créer une instance du modèle
             $reservation = new ReservationModel(Flight::db());
 
-            // 3. Ajouter la réservation
             $id_reservation = $reservation->ajouterReservation(
                 $id_client,
                 $id_depart,
@@ -60,7 +57,6 @@ class ReservationController
                 date('Y-m-d H:i:s')
             );
 
-            // 4. Afficher la confirmation
             Flight::render('reservation/confirmation.php', [
                 'id_reservation' => $id_reservation
             ]);
@@ -70,6 +66,14 @@ class ReservationController
             Flight::halt(400, $e->getMessage());
 
         }
+    }
+
+    public function rechercher(){
+        $recherche = trim(Flight::request()->query->recherche ?? '');
+        if($recherche == ''){Flight::json([]); return;}
+        $client = new ClientModel(Flight::db());
+        $resultat = $client->recherche($recherche);
+        Flight::json($resultat);
     }
 }
 ?>

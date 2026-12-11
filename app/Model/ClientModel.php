@@ -43,5 +43,12 @@ class ClientModel
         ]);
     }
 
+    public function recherche(string $recherche) : array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM  client WHERE telephone LIKE :valeur OR nom LIKE :valeur");
+        $stmt->execute(['valeur' => '%' . $recherche . '%']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
 }
 ?>

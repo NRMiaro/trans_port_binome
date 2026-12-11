@@ -23,17 +23,15 @@ var_dump($client);
 
     <form action="/reservation/ajouter" method="POST">
 
-        <!-- Identifiant du départ -->
         <input type="hidden" name="id_depart" value="<?= $dep['id_depart'] ?>">
 
-        <!-- Nombre de places -->
         <label for="nombre_places">Nombre de places :</label>
         <input type="number" name="nombre_places" id="nombre_places" min="1" max="<?= $dep['places_restantes'] ?>"
             required>
-
-        <!-- Liste des clients -->
+        <label for="recherche">Rechercher un client : </label>
+        <input type="search" name="recherche" id="recherche" placeholder="nom ou telephone" autocomplete="off">
+        <div id="resultat"></div>
         <label for="id_client">Client :</label>
-
         <select name="id_client" id="id_client" required>
             <option value="">Choisir un client</option>
 
