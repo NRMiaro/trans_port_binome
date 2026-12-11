@@ -20,34 +20,37 @@ var_dump($client);
     <p>Heure :<?= $dep['heure_depart'] ?> </p>
     <p>Place restante :<?= $dep['places_restantes'] ?> </p>
 
-
+    
     <form action="/reservation/ajouter" method="POST">
-
+        
         <input type="hidden" name="id_depart" value="<?= $dep['id_depart'] ?>">
-
+        
         <label for="nombre_places">Nombre de places :</label>
         <input type="number" name="nombre_places" id="nombre_places" min="1" max="<?= $dep['places_restantes'] ?>"
-            required>
+        required>
+        
         <label for="recherche">Rechercher un client : </label>
-        <input type="search" name="recherche" id="recherche" placeholder="nom ou telephone" autocomplete="off">
+        <search><input type="search" id="recherche" placeholder="Nom ou téléphone"></search>
         <div id="resultat"></div>
+        
         <label for="id_client">Client :</label>
         <select name="id_client" id="id_client" required>
             <option value="">Choisir un client</option>
-
+            
             <?php foreach ($client as $c): ?>
                 <option value="<?= $c['id_client'] ?>">
                     <?= htmlspecialchars($c['nom']) ?>
                 </option>
-            <?php endforeach; ?>
-
-        </select>
-
-        <button type="submit">Réserver</button>
-
-    </form>
-
-
+                <?php endforeach; ?>
+                
+            </select>
+            
+            <button type="submit">Réserver</button>
+            
+        </form>
+        
+        
+        <script src="/js/recherche-client.js"></script>
 </body>
 
 </html>

@@ -68,11 +68,19 @@ class ReservationController
         }
     }
 
-    public function rechercher(){
+    public function rechercher()
+    {
         $recherche = trim(Flight::request()->query->recherche ?? '');
-        if($recherche == ''){Flight::json([]); return;}
+
+        if ($recherche === '') {
+            Flight::json([]);
+            return;
+        }
+
         $client = new ClientModel(Flight::db());
+
         $resultat = $client->recherche($recherche);
+
         Flight::json($resultat);
     }
 }
