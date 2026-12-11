@@ -1,11 +1,5 @@
 <?php
 
-echo password_hash('admin', PASSWORD_DEFAULT);
-echo '<br>';
-echo password_hash('gestionnaire', PASSWORD_DEFAULT);
-echo '<br>';
-echo password_hash('employe', PASSWORD_DEFAULT);
-exit;
 $pageTitle = 'Itineraires servis';
 require __DIR__ . '/../includes/header.php';
 
