@@ -132,14 +132,14 @@
 
 ### Membre B — Réservations
 
-- [ ] Compléter `ReservationModel`.
-- [ ] Créer `ReservationController`.
-- [ ] Créer le formulaire de réservation pour un départ.
-- [ ] Sélectionner un client existant ou créer un nouveau client selon le parcours retenu.
+- [X] Compléter `ReservationModel`.
+- [X] Créer `ReservationController`.
+- [X] Créer le formulaire de réservation pour un départ.
+- [X] Sélectionner un client existant ou créer un nouveau client selon le parcours retenu.
 - [ ] Récupérer le prix en vigueur au moment de la réservation et le copier dans `reservation.prix_unitaire`.
-- [ ] Vérifier que `nombre_places > 0`.
-- [ ] Vérifier les places restantes avant d'accepter la réservation.
-- [ ] Faire le contrôle de capacité et l'insertion dans une même transaction.
+- [X] Vérifier que `nombre_places > 0`.
+- [X] Vérifier les places restantes avant d'accepter la réservation.
+- [X] Faire le contrôle de capacité et l'insertion dans une même transaction.
 - [ ] Enregistrer le statut initial de la réservation.
 - [ ] Afficher une confirmation avec le numéro de réservation, le départ, le nombre de places et le montant.
 - [ ] Implémenter l'annulation en changeant le statut, sans supprimer l'enregistrement.

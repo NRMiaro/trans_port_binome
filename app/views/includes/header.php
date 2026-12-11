@@ -35,6 +35,7 @@ function navActive(string $page, string $currentPage): string {
             <a class="<?= navActive('depart.php', $currentPage) ?> <?= navActive('detail-depart.php', $currentPage) ?>" href="depart.php">Départs</a>
             <a class="<?= navActive('itineraires.php', $currentPage) ?>" href="itineraires.php">Itinéraires</a>
             <a class="<?= navActive('vehicules.php', $currentPage) ?>" href="vehicules.php">Véhicules</a>
+            <a class="<?= navActive('vehicules.php', $currentPage) ?>" href="/reservation">Réservations</a>
         </nav>
     </div>
 </header>
