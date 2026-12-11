@@ -759,3 +759,256 @@ h2 { margin: 0; font-weight: 700; }
     .not-found-actions { flex-direction: column; }
     .not-found-actions .button { width: 100%; }
 }
+
+/* ==================================================
+   GARE BROUSSE — NOUVEAU HEADER
+================================================== */
+
+.gb-header {
+    height: 64px;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e8d9d5;
+    position: relative;
+    z-index: 100;
+}
+
+.gb-header-inner {
+    width: calc(100% - 64px);
+    max-width: 1200px;
+    height: 100%;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+}
+
+/* ---------- LOGO ---------- */
+
+.gb-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #1f1b17;
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.gb-brand-icon {
+    width: 29px;
+    height: 29px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 7px;
+    background: #7b001f;
+    color: #ffffff;
+}
+
+.gb-brand-icon svg {
+    width: 17px;
+    height: 17px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+.gb-navigation {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gb-navigation a {
+    height: 100%;
+    padding: 0 2px;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    color: #594141;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: color 120ms ease-out;
+}
+
+.gb-navigation a:hover {
+    color: #7b001f;
+}
+
+.gb-navigation a.active {
+    color: #7b001f;
+}
+
+/* Indicateur rouge sous la page active */
+
+.gb-navigation a.active::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #7b001f;
+    border-radius: 2px 2px 0 0;
+}
+
+
+/* ---------- SÉLECTEUR DE PROFIL ---------- */
+
+.gb-profile-switch {
+    display: flex;
+    align-items: center;
+
+    padding: 3px;
+
+    border: 1px solid #e0bfbf;
+    border-radius: 8px;
+
+    background: #fcf2eb;
+}
+
+.gb-profile-option {
+    height: 29px;
+    padding: 0 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    border-radius: 6px;
+
+    color: #594141;
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    transition: background 120ms ease-out,
+                color 120ms ease-out;
+}
+
+.gb-profile-option svg {
+    width: 13px;
+    height: 13px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.gb-profile-option:hover {
+    color: #7b001f;
+}
+
+.gb-profile-option.active {
+    background: #ffffff;
+    color: #1f1b17;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 850px) {
+
+    .gb-header-inner {
+        width: calc(100% - 32px);
+    }
+
+    .gb-navigation {
+        position: static;
+        transform: none;
+        margin-left: auto;
+        margin-right: 15px;
+        gap: 12px;
+    }
+
+    .gb-profile-option {
+        padding: 0 7px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .gb-header {
+        height: auto;
+    }
+
+    .gb-header-inner {
+        min-height: 60px;
+        padding: 10px 0;
+
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .gb-navigation {
+        order: 3;
+        width: 100%;
+        height: 38px;
+
+        margin: 0;
+
+        justify-content: space-between;
+        gap: 5px;
+    }
+
+    .gb-navigation a {
+        font-size: 11px;
+    }
+
+    .gb-profile-switch {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .gb-brand {
+        font-size: 13px;
+    }
+
+    .gb-profile-option {
+        padding: 0 6px;
+        font-size: 10px;
+    }
+
+    .gb-navigation {
+        gap: 2px;
+    }
+
+    .gb-navigation a {
+        font-size: 10px;
+    }
+}

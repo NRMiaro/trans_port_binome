@@ -16,7 +16,14 @@ class UtilisateurModel
         $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
 
         $stmt = $this->db->query(
-            "SELECT * FROM utilisateur u
+            "SELECT 
+                u.id as id,  
+                u.pseudo as pseudo, 
+                u.mdp_hash as mdp_hash,
+                u.id_role as id_role,
+                r.libelle as role
+            FROM utilisateur u
+            JOIN role r ON r.id = u.id_role
             WHERE u.pseudo = :pseudo"
         );
 

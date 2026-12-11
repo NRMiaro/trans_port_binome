@@ -31,15 +31,16 @@ $router->group('', function (Router $router) use ($config) {
 // Routes qui necessitent un Auth
 $router->group('', function (Router $router) use ($config) {
     $router->get('/logout', [ConnexionController::class, 'deconnexion']);
+
     $router->get('/detail/itineraire/@id', [ItineraireController::class, 'listeTrajetItineraire']);
     $router->get('/formClient', [ClientController::class, 'index']);
     $router->post('/', [ClientController::class, 'ajoutClient']);
-    $router->get('/reservation', [ReservationController::class, 'index']);
     $router->get('/depart/@id', [ReservationController::class, 'liste_depart']);
     $router->get('/client/recherche', [ReservationController::class, 'rechercher']);
-    $router->get('/reservation/depart/@id', [ReservationController::class, 'formulaireReservation']);
-    $router->post(
-        '/reservation/ajouter',
-        [ReservationController::class, 'ajouter']
-    );
+
+    $router->group('/reservation', function (Router $router) {
+        $router->get('', [ReservationController::class, 'index']);
+        $router->get('/depart/@id', [ReservationController::class, 'formulaireReservation']);
+        $router->post('/ajouter', [ReservationController::class, 'ajouter']);
+    });
 }, [SecurityHeadersMiddleware::class, AuthMiddleware::class]);

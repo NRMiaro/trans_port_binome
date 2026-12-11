@@ -39,7 +39,8 @@ class ConnexionController
         $_SESSION['utilisateur'] = [
             'id' => $utilisateur['id'],
             'pseudo' => $utilisateur['pseudo'],
-            'id_role' => $utilisateur['id_role']
+            'id_role' => $utilisateur['id_role'],
+            'role' => $utilisateur['role']
         ];
 
         $this->app->redirect('/accueil');
