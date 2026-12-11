@@ -7,14 +7,14 @@
 </head>
 <body>
     <h1>Page de connexion</h1>
-    <form action="#" method="post">
+    <form action="/login" method="post">
         <label for="nom">Pseudo :</label>
         <input type="text" name="nom" id="nom">
         <label for="mdp">Mots de passe :</label>
         <input type="password" name="mdp" id="mdp">
         <input type="submit" value="Connexion">
     </form>
-    <a href="#">Visiter</a>
+    <a href="/accueil">Visiter</a>
 
 </body>
 </html>

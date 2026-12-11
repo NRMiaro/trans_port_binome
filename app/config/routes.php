@@ -20,6 +20,9 @@ use flight\net\Router;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/' ,[ConnexionController::class, 'index'] );
+    $router->post('/login' ,[ConnexionController::class, 'login'] );
+    $router->get('/logout' ,[ConnexionController::class, 'deconnexion'] );
+
     $router->get('/accueil', [ItineraireController::class, 'listeItineraire']);
     $router->get('/detail/itineraire/@id', [ItineraireController::class, 'listeTrajetItineraire']);
     $router->get('/formClient' , [ClientController::class , 'index']);

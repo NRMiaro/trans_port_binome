@@ -10,6 +10,10 @@ class ConnexionController
         Flight::render('connexion/connexion.php');
     }
 
+    public function login(){
+        
+    }
+
     public function deconnexion()
     {
         Flight::session()->destroy();
