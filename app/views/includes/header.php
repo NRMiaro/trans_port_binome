@@ -80,30 +80,6 @@ $isActive = static function (string $path) use ($currentPath): bool {
                 Réservationsx
             </a>
         </nav>
-
-        <!-- SÉLECTEUR DE PROFIL -->
-        <div class="gb-profile-switch">
-            <a
-                href="/itineraires"
-                class="gb-profile-option <?= !$estConnecte ? 'active' : '' ?>"
-            >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="8" r="3"></circle>
-                    <path d="M5 20c0-4 3-6 7-6s7 2 7 6"></path>
-                </svg>
-                Voyageur
-            </a>
-            <a
-                href="/accueil"
-                class="gb-profile-option <?= $estConnecte ? 'active' : '' ?>"
-            >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="7" width="18" height="13" rx="2"></rect>
-                    <path d="M8 7V4h8v3M8 12h8M8 16h4"></path>
-                </svg>
-                Gestionnaire
-            </a>
-        </div>
     </div>
 </header>
 
