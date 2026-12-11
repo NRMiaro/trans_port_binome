@@ -8,11 +8,11 @@
 <body>
     <h1>Page de connexion</h1>
     <form action="/login" method="post">
-        <label for="nom">Pseudo :</label>
-        <input type="text" name="nom" id="nom">
-        <label for="mdp">Mots de passe :</label>
+        <label for="pseudo">Pseudo :</label>
+        <input type="text" name="pseudo" id="pseudo">
+        <label for="mdp">Mot de passe :</label>
         <input type="password" name="mdp" id="mdp">
-        <input type="submit" value="Connexion">
+        <input type="submit" value="Se connecter">
     </form>
     <a href="/accueil">Visiter</a>
 

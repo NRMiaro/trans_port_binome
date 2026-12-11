@@ -23,7 +23,7 @@ class UtilisateurModel
         $stmt->execute(['pseudo' => $pseudo]);
         $utilisateur = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if (!$utilisateur || !password_verify($mdp, $utilisateur['mdp'])) {
+        if (!$utilisateur || !password_verify($mdp, $utilisateur['mdp_hash'])) {
             return false;
         } else return $utilisateur;
     }

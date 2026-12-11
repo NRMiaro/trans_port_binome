@@ -30,6 +30,8 @@ if (!isset($app) || !($app instanceof Engine) || !($config instanceof Config)) {
     return;
 }
 
+$app->register('session', Session::class);
+
 // ---------------------------------------------------------------------------
 // Tracy
 // ---------------------------------------------------------------------------

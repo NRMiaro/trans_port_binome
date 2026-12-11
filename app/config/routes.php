@@ -33,7 +33,7 @@ $router->group('', function (Router $router) use ($config) {
     $router->get('/logout', [ConnexionController::class, 'deconnexion']);
     $router->get('/detail/itineraire/@id', [ItineraireController::class, 'listeTrajetItineraire']);
     $router->get('/formClient', [ClientController::class, 'index']);
-    $router->post('/ajouter', [ClientController::class, 'ajoutClient']);
+    $router->post('/', [ClientController::class, 'ajoutClient']);
     $router->get('/reservation', [ReservationController::class, 'index']);
     $router->get('/depart/@id', [ReservationController::class, 'liste_depart']);
     $router->get('/client/recherche', [ReservationController::class, 'rechercher']);

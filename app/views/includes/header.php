@@ -4,6 +4,9 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 function navActive(string $page, string $currentPage): string {
     return $page === $currentPage ? 'active' : '';
 }
+var_dump($_SESSION['utilisateur']);
+
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -32,10 +35,13 @@ function navActive(string $page, string $currentPage): string {
         </a>
 
         <nav class="main-nav" aria-label="Navigation principale">
-            <a class="<?= navActive('depart.php', $currentPage) ?> <?= navActive('detail-depart.php', $currentPage) ?>" href="depart.php">Départs</a>
-            <a class="<?= navActive('itineraires.php', $currentPage) ?>" href="itineraires.php">Itinéraires</a>
-            <a class="<?= navActive('vehicules.php', $currentPage) ?>" href="vehicules.php">Véhicules</a>
-            <a class="<?= navActive('vehicules.php', $currentPage) ?>" href="/reservation">Réservations</a>
+            <!-- <a class=" <?= navActive('detail-depart.php', $currentPage) ?>" href="depart.php">Départs</a>
+            <a class="" href="itineraires.php">Itinéraires</a>
+            <a class="" href="vehicules.php">Véhicules</a> -->
+            <a class="" href="/reservation">Réservations</a>
+            <a href="<?= isset($_SESSION['utilisateur']) ? '/logout' : '/' ?>">
+                <?= isset($_SESSION['utilisateur']) ? 'Se deconnecter' : 'Se connecter' ?>
+            </a>
         </nav>
     </div>
 </header>
