@@ -141,7 +141,7 @@
 - [X] Vérifier les places restantes avant d'accepter la réservation.
 - [X] Faire le contrôle de capacité et l'insertion dans une même transaction.
 - [ ] Enregistrer le statut initial de la réservation.
-- [ ] Afficher une confirmation avec le numéro de réservation, le départ, le nombre de places et le montant.
+- [X] Afficher une confirmation avec le numéro de réservation, le départ, le nombre de places et le montant.
 - [ ] Implémenter l'annulation en changeant le statut, sans supprimer l'enregistrement.
 
 **Validation de l'étape :** une réservation simple fonctionne, une réservation impossible est refusée, une annulation libère les places et l'ancien prix reste inchangé après une modification tarifaire.
