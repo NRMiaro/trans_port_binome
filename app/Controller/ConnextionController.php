@@ -1,11 +1,22 @@
 <?php
-    namespace App\Controller;
+namespace App\Controller;
 
-    use Flight;
+use Flight;
 
-    class ConnextionController{
-        public function index(){
-            Flight::render('connexion/connexion.php');
-        }
+class ConnextionController
+{
+    public function index()
+    {
+        Flight::render('connexion/connexion.php');
     }
+
+    public function deconnexion()
+    {
+        $_SESSION = [];
+
+        session_destroy();
+
+        Flight::redirect('/');
+    }
+}
 ?>
