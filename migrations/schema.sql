@@ -14,6 +14,8 @@ DROP VIEW if exists "v_depart";
 DROP VIEW if exists "v_place_restante_par_itineraire";
 DROP VIEW if exists "v_nombre_place_restante_par_depart";
 DROP VIEW if exists "v_detail_depart";
+DROP TABLE IF EXISTS "utilisateur";
+DROP TABLE IF EXISTS "role";
 
 PRAGMA foreign_keys = ON;
 
@@ -171,3 +173,18 @@ WHERE d.date_depart >= datetime('now')
 GROUP BY d.id_depart
 HAVING places_restantes > 0
 ORDER BY d.date_depart ASC;
+
+-- AUTHENTIFICATION
+CREATE TABLE role (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle TEXT NOT NULL CHECK (libelle IN ('admin', 'gestionnaire', 'employe'))
+);
+
+CREATE TABLE utilisateur (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pseudo VARCHAR(50) NOT NULL UNIQUE,
+    mdp_hash VARCHAR(200) NOT NULL,
+    id_role INTEGER,
+
+    FOREIGN KEY (id_role) REFERENCES role(id)
+);
