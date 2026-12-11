@@ -1,18 +1,17 @@
 <?php
-    $liste_itineraire = $liste;
-    var_dump($liste_itineraire);
+
+$pageTitle = 'Itineraires servis';
+require __DIR__ . '/../includes/header.php';
+
+$liste_itineraire = $liste;
+
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulaire de reservation</title>
-</head>
-<body>
+
+<section>
     <h1>Liste des itineraire</h1>
     <?php foreach($liste_itineraire as $itineraire) {?>
         <p><a href="/depart/<?= $itineraire['id_itineraire']?>"><?= $itineraire['lieu_depart']?> -> <?= $itineraire['lieu_arrivee']?></a></p>
     <?php } ?>
-</body>
-</html>
+</section>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -7,117 +7,116 @@ require __DIR__ . '/../includes/header.php';
 
 <section class="depart-list-page">
 
-<div class="page-title-block">
-    <h1>Itinéraires proposés</h1>
-    <p>
-        Découvrez les différentes destinations desservies par
-        notre service de transport.
-    </p>
-</div>
+    <div class="page-title-block">
+        <h1>Itinéraires proposés</h1>
+        <p>
+            Découvrez les différentes destinations desservies par
+            notre service de transport.
+        </p>
+    </div>
 
-<section class="depart-panel">
+    <section class="depart-panel">
 
-    <!-- Barre de recherche -->
-    <form class="depart-toolbar" method="get" action="itineraires.php">
+        <!-- Barre de recherche -->
+        <form class="depart-toolbar" method="get" action="itineraires.php">
 
-        <label class="depart-search">
+            <label class="depart-search">
 
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10.8" cy="10.8" r="6.3"></circle>
-                <path d="m16 16 4.5 4.5"></path>
-            </svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                </svg>
 
-            <input
-                type="search"
-                name="q"
-                value="<?= htmlspecialchars($recherche) ?>"
-                placeholder="Rechercher une ville ou un identifiant..."
-                aria-label="Rechercher un itinéraire"
-            >
+                <input
+                    type="search"
+                    name="q"
+                    value="<?= htmlspecialchars($recherche) ?>"
+                    placeholder="Rechercher une ville ou un identifiant..."
+                    aria-label="Rechercher un itinéraire">
 
-        </label>
+            </label>
 
-        <span class="itineraire-total">
-            <?= count($itineraires) ?>
-            itinéraire(s) trouvé(s)
-        </span>
+            <span class="itineraire-total">
+                <?= count($itineraires) ?>
+                itinéraire(s) trouvé(s)
+            </span>
 
-    </form>
+        </form>
 
-    <!-- Tableau des itinéraires -->
-    <div class="depart-table-wrap">
+        <!-- Tableau des itinéraires -->
+        <div class="depart-table-wrap">
 
-        <table class="depart-table">
+            <table class="depart-table">
 
-            <thead>
-                <tr>
-                    <th>Identifiant</th>
-                    <th>Lieu de départ</th>
-                    <th>Lieu d'arrivée</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <?php if (empty($itineraires)): ?>
-
+                <thead>
                     <tr>
-                        <td colspan="3" class="itineraire-empty">
-                            Aucun itinéraire trouvé.
-                        </td>
+                        <th>Identifiant</th>
+                        <th>Lieu de départ</th>
+                        <th>Lieu d'arrivée</th>
                     </tr>
+                </thead>
 
-                <?php else: ?>
+                <tbody>
 
-                    <?php foreach ($itineraires as $itineraire): ?>
+                    <?php if (empty($itineraires)): ?>
 
                         <tr>
-
-                            <td class="departure-cell">
-                                <strong class="departure-code">
-                                    #ITI-<?= htmlspecialchars(
-                                        (string) $itineraire['id_itineraire']
-                                    ) ?>
-                                </strong>
+                            <td colspan="3" class="itineraire-empty">
+                                Aucun itinéraire trouvé.
                             </td>
-
-                            <td class="route-cell">
-                                <strong>
-                                    <?= htmlspecialchars(
-                                        $itineraire['lieu_depart']
-                                    ) ?>
-                                </strong>
-                            </td>
-
-                            <td class="route-cell">
-                                <strong>
-                                    <?= htmlspecialchars(
-                                        $itineraire['lieu_arrivee']
-                                    ) ?>
-                                </strong>
-                            </td>
-
                         </tr>
 
-                    <?php endforeach; ?>
+                    <?php else: ?>
 
-                <?php endif; ?>
+                        <?php foreach ($itineraires as $itineraire): ?>
 
-            </tbody>
+                            <tr>
 
-        </table>
+                                <td class="departure-cell">
+                                    <strong class="departure-code">
+                                        #ITI-<?= htmlspecialchars(
+                                                    (string) $itineraire['id_itineraire']
+                                                ) ?>
+                                    </strong>
+                                </td>
 
-    </div>
+                                <td class="route-cell">
+                                    <strong>
+                                        <?= htmlspecialchars(
+                                            $itineraire['lieu_depart']
+                                        ) ?>
+                                    </strong>
+                                </td>
 
-    <div class="depart-pagination">
+                                <td class="route-cell">
+                                    <strong>
+                                        <?= htmlspecialchars(
+                                            $itineraire['lieu_arrivee']
+                                        ) ?>
+                                    </strong>
+                                </td>
 
-        <span>
-            <?= count($itineraires) ?> itinéraire(s) affiché(s)
-        </span>
+                            </tr>
 
-    </div>
+                        <?php endforeach; ?>
 
-</section>
+                    <?php endif; ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="depart-pagination">
+
+            <span>
+                <?= count($itineraires) ?> itinéraire(s) affiché(s)
+            </span>
+
+        </div>
+
+    </section>
 
 </section>
 
