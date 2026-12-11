@@ -14,24 +14,32 @@ use App\Controller\HomeController;
 use App\Controller\ItineraireController;
 use App\Controller\ReservationController;
 use App\Controller\PostController;
+use App\Middleware\AuthMiddleware;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 
-$router->group('', function (Router $router) use ($config) {
-    $router->get('/' ,[ConnexionController::class, 'index'] );
-    $router->post('/login' ,[ConnexionController::class, 'login'] );
-    $router->get('/logout' ,[ConnexionController::class, 'deconnexion'] );
 
+// Routes publiques 
+$router->group('', function (Router $router) use ($config) {
+    $router->get('/', [ConnexionController::class, 'index']);
+    $router->post('/login', [ConnexionController::class, 'login']);
     $router->get('/accueil', [ItineraireController::class, 'listeItineraire']);
-    $router->get('/detail/itineraire/@id', [ItineraireController::class, 'listeTrajetItineraire']);
-    $router->get('/formClient' , [ClientController::class , 'index']);
-    $router->post('/ajouter' , [ClientController::class , 'ajoutClient']);
-    $router->get('/reservation', [ReservationController::class , 'index']);
-    $router->get('/depart/@id', [ReservationController::class , 'liste_depart']);
-    $router->get('/client/recherche', [ReservationController::class , 'rechercher']);
-    $router->get('/reservation/depart/@id', [ReservationController::class , 'formulaireReservation']);
-    $router->post( '/reservation/ajouter',[ReservationController::class, 'ajouter']
-);
 }, [SecurityHeadersMiddleware::class]);
 
+
+// Routes qui necessitent un Auth
+$router->group('', function (Router $router) use ($config) {
+    $router->get('/logout', [ConnexionController::class, 'deconnexion']);
+    $router->get('/detail/itineraire/@id', [ItineraireController::class, 'listeTrajetItineraire']);
+    $router->get('/formClient', [ClientController::class, 'index']);
+    $router->post('/ajouter', [ClientController::class, 'ajoutClient']);
+    $router->get('/reservation', [ReservationController::class, 'index']);
+    $router->get('/depart/@id', [ReservationController::class, 'liste_depart']);
+    $router->get('/client/recherche', [ReservationController::class, 'rechercher']);
+    $router->get('/reservation/depart/@id', [ReservationController::class, 'formulaireReservation']);
+    $router->post(
+        '/reservation/ajouter',
+        [ReservationController::class, 'ajouter']
+    );
+}, [SecurityHeadersMiddleware::class, AuthMiddleware::class]);
