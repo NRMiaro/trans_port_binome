@@ -11,7 +11,7 @@ var_dump($liste_itineraire);
 </head>
 <body>
     <h1>Liste des itineraire</h1>
-    <?php    foreach($liste_itineraire as $itineraire){ ?>
+    <?php foreach($liste_itineraire as $itineraire){ ?>
         <p><a href="detail/itineraire/<?=$itineraire['id_itineraire'] ?>"><?= $itineraire['lieu_depart'] ?> -><?= $itineraire['lieu_arrivee'] ?> </a></p>
     <?php } ?>
 

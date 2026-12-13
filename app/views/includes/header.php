@@ -35,9 +35,7 @@ $isActive = static function (string $path) use ($currentPath): bool {
 <body>
 
 <header class="gb-header">
-
     <div class="gb-header-inner">
-
         <!-- IDENTITÉ -->
         <a class="gb-brand" href="/accueil">
             <span class="gb-brand-icon" aria-hidden="true">

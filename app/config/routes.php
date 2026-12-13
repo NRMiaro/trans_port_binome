@@ -14,6 +14,7 @@ use App\Controller\HomeController;
 use App\Controller\ItineraireController;
 use App\Controller\ReservationController;
 use App\Controller\PostController;
+use App\Middleware\AdminMiddleware;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
@@ -28,7 +29,7 @@ $router->group('', function (Router $router) use ($config) {
 }, [SecurityHeadersMiddleware::class]);
 
 
-// Routes qui necessitent un Auth
+// Routes mila authentification
 $router->group('', function (Router $router) use ($config) {
     $router->get('/logout', [ConnexionController::class, 'deconnexion']);
 
@@ -44,3 +45,10 @@ $router->group('', function (Router $router) use ($config) {
         $router->post('/ajouter', [ReservationController::class, 'ajouter']);
     });
 }, [SecurityHeadersMiddleware::class, AuthMiddleware::class]);
+
+// Routes ho an'ny admin 
+$router->group('/admin', function (Router $router) use ($config, $app){
+    $router->get('', function() use ($app){
+        $app->render('admin/index');
+    });
+}, [SecurityHeadersMiddleware::class, AdminMiddleware::class]);
