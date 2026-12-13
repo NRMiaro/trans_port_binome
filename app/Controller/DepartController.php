@@ -81,5 +81,44 @@ class DepartController
             'categorie' => $categorie->findAll()
         ]);
     }
+
+    public function modifierDepart($id)
+    {
+        $id = (int) $id;
+
+        $id_vehicule = (int) Flight::request()->data->id_vehicule;
+        $id_itineraire = (int) Flight::request()->data->id_itineraire;
+        $id_categorie = (int) Flight::request()->data->id_categorie;
+
+        $date_depart = Flight::request()->data->date_depart;
+
+        $date_depart = str_replace('T', ' ', $date_depart);
+
+        if (strtotime($date_depart) === false || strtotime($date_depart) < time()) {
+            Flight::halt(400, "La date du départ doit être supérieure ou égale à aujourd'hui.");
+        }
+
+        $depart = new DepartModel(Flight::db());
+
+        $existant = $depart->findForEdit($id);
+
+        if (!$existant) {
+            Flight::halt(404, "Départ introuvable");
+        }
+
+        $resultat = $depart->updateDepart(
+            $id,
+            $id_vehicule,
+            $id_itineraire,
+            $id_categorie,
+            $date_depart
+        );
+
+        if ($resultat) {
+            Flight::redirect('/depart');
+        } else {
+            Flight::halt(500, "Erreur lors de la modification.");
+        }
+    }
 }
 ?>

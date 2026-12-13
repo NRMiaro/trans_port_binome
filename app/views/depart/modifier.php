@@ -13,18 +13,17 @@ $date_depart = date('Y-m-d\TH:i', strtotime($depart['date_depart']));
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modification de départ</title>
+    <title>Modification de depart</title>
 </head>
 
 <body>
 
-    <h1>Modifier un départ</h1>
+    <h1>Modifier un depart</h1>
 
     <form action="/depart/modifier/<?= $depart['id_depart'] ?>" method="POST">
 
-        <!-- ITINERAIRE -->
         <div>
-            <label for="itineraire">Itinéraire :</label>
+            <label for="itineraire">Itineraire :</label>
 
             <select name="id_itineraire" id="itineraire" required>
 
@@ -47,9 +46,8 @@ $date_depart = date('Y-m-d\TH:i', strtotime($depart['date_depart']));
 
         <br>
 
-        <!-- VEHICULE -->
         <div>
-            <label for="vehicule">Véhicule :</label>
+            <label for="vehicule">Vehicule :</label>
 
             <select name="id_vehicule" id="vehicule" required>
 
@@ -71,9 +69,8 @@ $date_depart = date('Y-m-d\TH:i', strtotime($depart['date_depart']));
 
         <br>
 
-        <!-- CATEGORIE -->
         <div>
-            <label for="categorie">Catégorie :</label>
+            <label for="categorie">Categorie :</label>
 
             <select name="id_categorie" id="categorie" required>
 
