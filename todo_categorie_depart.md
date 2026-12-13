@@ -30,7 +30,7 @@ ETAPE 4  : Controlleur
 ETAPE 5 : Interface 
 -[x] Creation de la page Liste des depart avec leur categorie
 -[] Creation de la page d'ajout et modification de depart 
--[] Creation de la page detail d'un depart 
+-[x] Creation de la page detail d'un depart 
 
 
 ETAPE 6 : Faire le test de tout les fonctions si tout marche 

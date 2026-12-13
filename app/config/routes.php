@@ -35,7 +35,7 @@ $router->group('', function (Router $router) use ($app) {
 
     $router->get('/accueil', [ItineraireController::class, 'listeItineraire']);
     $router->get('/depart', [DepartController::class, 'listeDepart']);
-    $router->get('/depart/detail/@id', [DepartController::class, 'listeDepart']);
+    $router->get('/depart/detail/@id', [DepartController::class, 'detailDepart']);
 
 
     // ==============================================
