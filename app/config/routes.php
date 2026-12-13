@@ -28,7 +28,7 @@ $router->group('', function (Router $router) use ($config) {
 }, [SecurityHeadersMiddleware::class]);
 
 
-// Routes qui necessitent un Auth
+// Routes mila authentification
 $router->group('', function (Router $router) use ($config) {
     $router->get('/logout', [ConnexionController::class, 'deconnexion']);
 
