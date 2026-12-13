@@ -23,7 +23,7 @@ ETAPE 3 : Gestion des routes
 
 
 ETAPE 4  : Controlleur 
--[]  Modification du DepartController si necessaire 
+-[]  Modification ou creation du DepartController si necessaire 
 
 ETAPE 5 : Interface 
 -[x] Creation de la page Liste des depart avec leur categorie

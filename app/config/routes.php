@@ -5,6 +5,7 @@ use flight\net\Router;
 use App\Controller\ClientController;
 use App\Controller\ConnexionController;
 use App\Controller\ItineraireController;
+use App\Controller\DepartController;
 use App\Controller\ReservationController;
 
 use App\Middleware\SecurityHeadersMiddleware;
