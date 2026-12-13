@@ -65,3 +65,16 @@ INSERT INTO reservation
 (2, 3, 2, '2026-12-19 09:00:00'),
 (2, 5, 4, '2026-12-19 10:00:00'),
 (2, 8, 2, '2026-12-19 11:00:00');
+
+
+-- Les 03 roles: ('admin', 'gestionnaire', 'employe')
+INSERT INTO role (id, libelle)
+VALUES (1, 'admin'),
+(2, 'gestionnaire'),
+(3, 'employe');
+
+INSERT INTO utilisateur (pseudo, mdp_hash, id_role)
+VALUES 
+('admin', '$2y$12$FHevZ1GjzIIi7Kv.yZjKaOFz4SYelw0SOill9K5rANbeJbAPxUyK6', 1),
+('gestionnaire', '$2y$12$jwiXUUGbp.TZxL0cwm.RcOg9yj7m6RF.F4hgGadSLpR4Yx3g3koQG', 2),
+('employe', '$2y$12$HF3SCCun/7R5gCvRLUAEWesxTvSqNCRywhKnhJIK69hLBEcREpJKW', 3);
