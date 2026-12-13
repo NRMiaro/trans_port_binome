@@ -25,14 +25,15 @@ ETAPE 3 : Gestion des routes
 
 ETAPE 4  : Controlleur 
 -[x]  Modification ou creation du DepartController si necessaire 
--[] Ajout du controlle d'ajout de depart
+-[X] Ajout du controlle d'ajout de depart
 
 ETAPE 5 : Interface 
 -[x] Creation de la page Liste des depart avec leur categorie
+-[X] Creation de la page d'ajout de depart 
 -[] Creation de la page d'ajout et modification de depart 
 -[x] Creation de la page detail d'un depart 
 
 
 ETAPE 6 : Faire le test de tout les fonctions si tout marche 
-- [] Test d'ajout de depart
-- [] Test pour voir le detail d'un depart 
+- [x] Test d'ajout de depart
+- [x] Test pour voir le detail d'un depart 

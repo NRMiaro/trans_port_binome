@@ -55,7 +55,11 @@ public function findAllByItineraire(int $idItineraire): array
                               string $date_depart)
     {
         $sql = "INSERT INTO depart(id_vehicule, id_itineraire,id_categorie, date_depart) 
-        VALUES (id_vehicule := vehicule,id_itineraire:= itineraire,id_categorie:=categorie,date_depart:=date_depart)";
+        VALUES (:vehicule,
+                :itineraire,
+                :categorie,
+                :date_depart)";
+
         $stmt = $this->db->prepare($sql);
         $stmt->execute(
             [

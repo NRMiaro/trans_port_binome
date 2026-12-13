@@ -31,15 +31,31 @@ class DepartController
         $liste_vehicule = $vehicule->findAll();
         $liste_itineraire = $itineraire->findAll();
         $liste_categorie = $categorie->findAll();
-        Flight::render('depart/ajout.php',[
-            'itineraire'=>$liste_itineraire,
-            'categorie'=>$liste_categorie,
-            'vehicule'=>$liste_vehicule
+        Flight::render('depart/ajout.php', [
+            'itineraire' => $liste_itineraire,
+            'categorie' => $liste_categorie,
+            'vehicule' => $liste_vehicule
         ]);
     }
 
-    public function ajoutDepart(){
-        
+    public function ajoutDepart()
+    {
+        $id_itineraire = (int) Flight::request()->data->id_itineraire;
+        $id_vehicule = (int) Flight::request()->data->id_vehicule;
+        $id_categorie = (int) Flight::request()->data->id_categorie;
+        $date_depart = (string) Flight::request()->data->date_depart;
+
+        $date_depart = str_replace('T', ' ', $date_depart);
+        $aujourd_hui = date('Y-m-d H:i');
+
+        if ($date_depart < $aujourd_hui) {
+            Flight::halt(400, "La date du départ doit être supérieure ou égale à aujourd'hui.");
+        }
+        $depart = new DepartModel(Flight::db());
+
+        $depart->addDepart($id_itineraire, $id_vehicule, $id_categorie, $date_depart);
+        Flight::render('depart/succes.php');
+
     }
 }
 ?>
