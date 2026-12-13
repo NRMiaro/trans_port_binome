@@ -14,7 +14,7 @@ class AuthMiddleware {
     }
 
     public function before(array $params) : void {
-        $user = $_SESSION['utilisateur'];
+        $user = $_SESSION['utilisateur'] ?? null;
         if (!$user){
             $this->app->redirect('/');
             exit;

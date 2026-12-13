@@ -26,9 +26,13 @@ INSERT INTO historique_prix_itineraire
 
 
 -- Clients
-INSERT INTO client (nom, telephone) VALUES
-('Miaro', '0343433434'),
-('Izaia', '0383833838');
+-- Clients
+INSERT INTO client (nom, telephone, email) VALUES
+('Miaro', '0343433434', 'miaro@gmail.com'),
+('Izaia', '0383833838', 'izaia@gmail.com'),
+('Rakoto', '0322222233', 'rakoto@gmail.com'),
+('Rabe', '0334445566', 'rabe@gmail.com'),
+('Andry', '0345556677', 'andry@gmail.com');
 
 
 -- Départs de test
