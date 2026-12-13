@@ -208,3 +208,5 @@ CREATE TABLE utilisateur (
 
     FOREIGN KEY (id_role) REFERENCES role(id)
 );
+
+
