@@ -110,4 +110,30 @@ class DepartModel
             'id' => $id
         ]);
     }
+
+    public function getPrixDepart(int $id_depart)
+    {
+        $stmt = $this->db->prepare(
+            "SELECT
+                d.id_depart,
+                i.id_itineraire,
+                c.libelle AS categorie,
+                p.prix_unitaire
+            FROM depart d
+            JOIN historique_prix_itineraire p
+                ON d.id_itineraire = p.id_itineraire
+                AND d.id_categorie = p.id_categorie
+            JOIN categorie c
+                ON d.id_categorie = c.id_categorie
+            JOIN itineraire i
+                ON d.id_itineraire = i.id_itineraire
+            WHERE d.id_depart = :id_depart
+            AND p.date_application <= d.date_depart
+            ORDER BY p.date_application DESC
+            LIMIT 1;"
+        );
+
+        $stmt->execute(['id_depart' => $id_depart]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 }

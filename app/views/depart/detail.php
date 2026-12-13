@@ -1,6 +1,8 @@
 <?php
     $detail = $liste;
-    var_dump($detail);
+    $prix_unitaire = $prix;
+    // var_dump($detail);
+    var_dump($prix_unitaire);
 ?>
 <!DOCTYPE html>
 <html lang="en">

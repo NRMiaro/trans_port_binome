@@ -21,7 +21,8 @@ class DepartController
         $id_depart = (int) $id;
         $depart = new DepartModel(Flight::db());
         $detail = $depart->findById($id_depart);
-        Flight::render('depart/detail.php', ['liste' => $detail]);
+        $prix = $depart->getPrixDepart($id_depart);
+        Flight::render('depart/detail.php', ['liste' => $detail, 'prix' => $prix]);
     }
     public function index()
     {
