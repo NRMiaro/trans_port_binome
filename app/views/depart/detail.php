@@ -16,6 +16,7 @@
     <p>Trajet de :  <?= $detail['lieu_depart'] ?> a <?= $detail['lieu_arriver'] ?></p>
     <p>Vehicule : <?= $detail['vehicule'] ?></p>
     <p>Categorie : <?= $detail['categorie'] ?></p>
+    <p>Prix : <?= $prix_unitaire['prix_unitaire'] ?> Ar </p>
     <a href="/">retour</a>
 </body>
 </html>
