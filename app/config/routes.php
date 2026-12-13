@@ -5,6 +5,7 @@ use flight\net\Router;
 use App\Controller\ClientController;
 use App\Controller\ConnexionController;
 use App\Controller\ItineraireController;
+use App\Controller\DepartController;
 use App\Controller\ReservationController;
 
 use App\Middleware\SecurityHeadersMiddleware;
@@ -34,6 +35,14 @@ $router->group('', function (Router $router) use ($app) {
     $router->get('/', [ConnexionController::class, 'index']);
     $router->post('/login', [ConnexionController::class, 'login']);
     $router->get('/accueil', [ItineraireController::class, 'listeItineraire']);
+
+    //POUR LE DEPART
+    $router->get('/depart', [DepartController::class, 'listeDepart']);
+    $router->get('/depart/ajout', [DepartController::class, 'index']);
+    $router->get('/depart/modification/@id', [DepartController::class, 'modification']);
+    $router->post('/ajout/depart', [DepartController::class, 'ajoutDepart']);
+    $router->post('/depart/modifier/@id', [DepartController::class, 'modifierDepart']);
+    $router->get('/depart/detail/@id', [DepartController::class, 'detailDepart']);
 
 
     // ==============================================
