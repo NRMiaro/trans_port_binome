@@ -43,10 +43,14 @@ CREATE TABLE itineraire (
 CREATE TABLE historique_prix_itineraire (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     id_itineraire INTEGER NOT NULL,
-    prix_unitaire REAL NOT NULL, -- en Ariary
+    id_categorie INTEGER NOT NULL,
+    prix_unitaire INTEGER NOT NULL CHECK (prix_unitaire > 0),
     date_application DATETIME NOT NULL,
 
-    FOREIGN KEY (id_itineraire) REFERENCES itineraire(id_itineraire)
+    FOREIGN KEY (id_itineraire) REFERENCES itineraire(id_itineraire),
+    FOREIGN KEY (id_categorie) REFERENCES categorie(id_categorie),
+
+    UNIQUE (id_itineraire, id_categorie, date_application)
 );
 
 CREATE TABLE depart (
@@ -59,12 +63,15 @@ CREATE TABLE depart (
     FOREIGN KEY (id_vehicule) REFERENCES vehicule(id_vehicule),
     FOREIGN KEY (id_categorie) REFERENCES categorie(id_categorie),
     FOREIGN KEY (id_itineraire) REFERENCES itineraire(id_itineraire)
+    FOREIGN KEY (id_itineraire) REFERENCES itineraire(id_itineraire)
 );
 
 CREATE TABLE client (
     id_client INTEGER PRIMARY KEY AUTOINCREMENT,
     nom VARCHAR(50) NOT NULL,
-    telephone VARCHAR(50) NOT NULL
+    telephone VARCHAR(20) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 

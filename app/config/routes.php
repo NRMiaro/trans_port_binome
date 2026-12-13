@@ -10,8 +10,10 @@ use App\Controller\ReservationController;
 
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Middleware\AuthMiddleware;
-use App\Middleware\AdminMiddleware;
-use App\Middleware\GestionnaireMiddleware;
+use App\Middleware\RoleMiddleware;
+
+// use App\Middleware\AdminMiddleware;
+// use App\Middleware\GestionnaireMiddleware;
 
 /**
  * Application routes.
@@ -32,7 +34,6 @@ $router->group('', function (Router $router) use ($app) {
 
     $router->get('/', [ConnexionController::class, 'index']);
     $router->post('/login', [ConnexionController::class, 'login']);
-
     $router->get('/accueil', [ItineraireController::class, 'listeItineraire']);
 
     //POUR LE DEPART
@@ -72,7 +73,7 @@ $router->group('', function (Router $router) use ($app) {
             $router->get('', function () use ($app) {
                 $app->render('admin/index');
             });
-        }, [AdminMiddleware::class]);
+        }, [new RoleMiddleware($app, ['admin'])]);
 
         // ==========================================
         // GESTIONNAIRE
@@ -80,7 +81,11 @@ $router->group('', function (Router $router) use ($app) {
         $router->group('/gestion', function (Router $router) {
             $router->group('/clients', function (Router $router) {
                 $router->get('', [ClientController::class, 'index']);
+                $router->get('/@id', [ClientController::class, 'detailler']);
+                $router->get('/update/@id', [ClientController::class, 'updateForm']);
+                $router->post('/update/@id', [ClientController::class, 'update']);
+                $router->post('/delete/@id', [ClientController::class, 'delete']);
             });
-        }, [GestionnaireMiddleware::class]);
+        }, [new RoleMiddleware($app, ['gestionnaire'])]);
     }, [AuthMiddleware::class]);
 }, [SecurityHeadersMiddleware::class]);

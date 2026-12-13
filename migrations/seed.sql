@@ -24,16 +24,20 @@ VALUES
 (2,'Standard');
 
 INSERT INTO historique_prix_itineraire
-(id_itineraire, prix_unitaire, date_application) VALUES
-(1, 25000, '2026-01-01 08:00:00'),
-(2, 40000, '2026-01-01 08:00:00'),
-(3, 50000, '2026-01-01 08:00:00');
+(id_itineraire, prix_unitaire, id_categorie, date_application) VALUES
+(1, 25000, 1, '2026-01-01 08:00:00'),
+(2, 40000, 1, '2026-01-01 08:00:00'),
+(3, 50000, 2, '2026-01-01 08:00:00');
 
 
 -- Clients
-INSERT INTO client (nom, telephone) VALUES
-('Miaro', '0343433434'),
-('Izaia', '0383833838');
+-- Clients
+INSERT INTO client (nom, telephone, email) VALUES
+('Miaro', '0343433434', 'miaro@gmail.com'),
+('Izaia', '0383833838', 'izaia@gmail.com'),
+('Rakoto', '0322222233', 'rakoto@gmail.com'),
+('Rabe', '0334445566', 'rabe@gmail.com'),
+('Andry', '0345556677', 'andry@gmail.com');
 
 
 -- Départs de test

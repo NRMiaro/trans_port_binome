@@ -1,13 +1,12 @@
 <?php
+
 namespace App\Model;
 
 use PDO;
 
 class ClientModel
 {
-    public function __construct(private PDO $db)
-    {
-    }
+    public function __construct(private PDO $db) {}
 
     public function findAll(): array
     {
@@ -20,7 +19,7 @@ class ClientModel
     {
         $stmt = $this->db->prepare("SELECT * FROM  client WHERE id_client= :id");
         $stmt->execute(['id' => $id_client]);
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function findByTelephone($tel)
@@ -62,5 +61,34 @@ class ClientModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function update($id_client, $nom, $telephone, $email): bool {
+        $sql = "
+        UPDATE client
+        SET
+            nom = :nom,
+            telephone = :telephone,
+            email = :email
+        WHERE id_client = :id_client
+    ";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            'id_client' => $id_client,
+            'nom' => $nom,
+            'telephone' => $telephone,
+            'email' => $email
+        ]);
+    }
+
+    public function delete($id){
+        $sql = "
+        DELETE FROM client
+        WHERE id_client = :id
+        ";
+
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute(['id' => $id]);
+    }
+
 }
-?>

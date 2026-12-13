@@ -48,4 +48,40 @@ class ClientController
         $clientModel->ajoutClient($nom, $telephone);
         echo 'Client ajouter';
     }
+
+    public function detailler($id)
+    {
+        $client = $this->clientModel->findById($id);
+        $this->app->render('client/detail', ['client' => $client]);
+    }
+
+    public function updateForm($id)
+    {
+        $client = $this->clientModel->findById($id);
+        $this->app->render('client/update', ['client' => $client]);
+    }
+
+    public function update($id)
+    {
+        $data = $this->app->request()->data;
+        $success = $this->clientModel->update($id, $data['nom'], $data['telephone'], $data['email']);
+
+        $this->app->render('client/update', [
+            'client' => $this->clientModel->findById($id),
+            'success' => $success
+        ]);
+    }
+
+    public function delete($id): void
+    {
+        $client = $this->clientModel->findById($id);
+
+        if (!$client) {
+            $this->app->halt(404, 'Client introuvable');
+            return;
+        }
+
+        $this->clientModel->delete($id);
+        $this->app->redirect('/gestion/clients');
+    }
 }
