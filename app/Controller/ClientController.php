@@ -1,31 +1,51 @@
 <?php
-    namespace App\Controller;
 
-    use App\Model\ClientModel;
-    use Flight;
+namespace App\Controller;
 
-    class ClientController{
-        public function index(){
-            Flight::render('client/ajout-client.php');
-        }
+use App\Model\ClientModel;
+use Flight;
+use flight\Engine;
 
-        public function ajoutClient(){
+class ClientController
+{
+    private ClientModel $clientModel;
 
-            $nom = trim(Flight::request()->data->nom ?? '');
-            $telephone = trim(Flight::request()->data->telephone ?? '');
-            $erreur =[];
-            if (empty($nom)) { $erreur['nom'] = "le nom est obligatoire";}
-            if (empty($telephone)) { $erreur['telephone'] = "le telephone est obligatoire";}
-
-            if (!empty($erreur)) {
-                Flight::render('formClient', ['erreur'=>$erreur,
-                'nom'=> $nom,
-                'telephone'=> $telephone]);
-            return;
-            }
-            $clientModel = new ClientModel(Flight::db());
-            $clientModel->ajoutClient($nom,$telephone);
-            echo 'Client ajouter';
-        }
+    public function __construct(private Engine $app)
+    {
+        $this->app = $app;
+        $this->clientModel = new ClientModel(Flight::db());
     }
-?>
+
+    public function index()
+    {
+        Flight::render('client/liste.php', [
+            'clients' => $this->clientModel->findAll()
+        ]);
+    }
+
+    public function ajoutClient()
+    {
+
+        $nom = trim(Flight::request()->data->nom ?? '');
+        $telephone = trim(Flight::request()->data->telephone ?? '');
+        $erreur = [];
+        if (empty($nom)) {
+            $erreur['nom'] = "le nom est obligatoire";
+        }
+        if (empty($telephone)) {
+            $erreur['telephone'] = "le telephone est obligatoire";
+        }
+
+        if (!empty($erreur)) {
+            Flight::render('formClient', [
+                'erreur' => $erreur,
+                'nom' => $nom,
+                'telephone' => $telephone
+            ]);
+            return;
+        }
+        $clientModel = new ClientModel(Flight::db());
+        $clientModel->ajoutClient($nom, $telephone);
+        echo 'Client ajouter';
+    }
+}
