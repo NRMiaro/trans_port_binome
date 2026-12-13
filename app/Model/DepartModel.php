@@ -8,7 +8,8 @@ class DepartModel
 {
     public function __construct(
         private PDO $db
-    ) {}
+    ) {
+    }
 
     public function findAll(): array
     {
@@ -26,18 +27,19 @@ class DepartModel
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-public function findAllByItineraire(int $idItineraire): array
-{
-    $stmt = $this->db->prepare(
-        "SELECT * FROM v_depart WHERE id_itineraire = :id"
-    );
+    public function findAllByItineraire(int $idItineraire): array
+    {
+        $stmt = $this->db->prepare(
+            "SELECT * FROM v_depart WHERE id_itineraire = :id"
+        );
 
-    $stmt->execute(['id' => $idItineraire]);
+        $stmt->execute(['id' => $idItineraire]);
 
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 
-    public function findAllDisponiblesByItineraire(int $idItineraire){
+    public function findAllDisponiblesByItineraire(int $idItineraire)
+    {
         $stmt = $this->db->prepare(
             "SELECT * FROM depart WHERE v_depart = :id
             WHERE date_depart >= :date"
@@ -48,12 +50,24 @@ public function findAllByItineraire(int $idItineraire): array
         ]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-
-    public function addDepart(int $id_vehicule,
-                              int $id_itineraire,
-                              int $id_categorie,
-                              string $date_depart)
+    public function findForEdit(int $id): array|false
     {
+        $sql = "SELECT * FROM depart WHERE id_depart = :id";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([
+            'id' => $id
+        ]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+    public function addDepart(
+        int $id_vehicule,
+        int $id_itineraire,
+        int $id_categorie,
+        string $date_depart
+    ) {
         $sql = "INSERT INTO depart(id_vehicule, id_itineraire,id_categorie, date_depart) 
         VALUES (:vehicule,
                 :itineraire,
@@ -63,12 +77,37 @@ public function findAllByItineraire(int $idItineraire): array
         $stmt = $this->db->prepare($sql);
         $stmt->execute(
             [
-                'vehicule' =>$id_vehicule,
-                'itineraire' =>$id_itineraire,
-                'categorie' =>$id_categorie,
-                'date_depart' =>$date_depart,
+                'vehicule' => $id_vehicule,
+                'itineraire' => $id_itineraire,
+                'categorie' => $id_categorie,
+                'date_depart' => $date_depart,
             ]
-            );
-        
+        );
+
+    }
+    public function updateDepart(
+        int $id,
+        int $id_vehicule,
+        int $id_itineraire,
+        int $id_categorie,
+        string $date_depart
+    ): bool {
+
+        $sql = "UPDATE depart SET
+                id_vehicule = :vehicule,
+                id_itineraire = :itineraire,
+                id_categorie = :categorie,
+                date_depart = :date_depart
+            WHERE id_depart = :id";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            'vehicule' => $id_vehicule,
+            'itineraire' => $id_itineraire,
+            'categorie' => $id_categorie,
+            'date_depart' => $date_depart,
+            'id' => $id
+        ]);
     }
 }

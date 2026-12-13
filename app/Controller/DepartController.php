@@ -57,5 +57,29 @@ class DepartController
         Flight::render('depart/succes.php');
 
     }
+
+    public function modification($id)
+    {
+        $id = (int) $id;
+
+        $departModel = new DepartModel(Flight::db());
+
+        $depart = $departModel->findForEdit($id);
+
+        if (!$depart) {
+            Flight::halt(404, "Depart introuvable");
+        }
+
+        $vehicule = new VehiculeModel(Flight::db());
+        $itineraire = new ItineraireModel(Flight::db());
+        $categorie = new CategorieModel(Flight::db());
+
+        Flight::render('depart/modifier.php', [
+            'depart' => $depart,
+            'vehicule' => $vehicule->findAll(),
+            'itineraire' => $itineraire->findAll(),
+            'categorie' => $categorie->findAll()
+        ]);
+    }
 }
 ?>

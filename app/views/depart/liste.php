@@ -33,6 +33,7 @@ var_dump($liste_depart);
                     <td><?= $depart['id_categorie'] ?></td>
                     <td><?= $depart['date_depart'] ?></td>
                     <td><a href="/depart/detail/<?= $depart['id_depart'] ?>" >Voir Detail</a></td>
+                    <td><a href="/depart/modification/<?= $depart['id_depart'] ?>" >Modifier</a></td>
                 </tr>
             <?php } ?>
 

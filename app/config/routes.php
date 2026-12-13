@@ -38,6 +38,7 @@ $router->group('', function (Router $router) use ($app) {
     //POUR LE DEPART
     $router->get('/depart', [DepartController::class, 'listeDepart']);
     $router->get('/depart/ajout', [DepartController::class, 'index']);
+    $router->get('/depart/modification/@id', [DepartController::class, 'modification']);
     $router->post('/ajout/depart', [DepartController::class, 'ajoutDepart']);
     $router->get('/depart/detail/@id', [DepartController::class, 'detailDepart']);
 
