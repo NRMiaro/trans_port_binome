@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS "lieu";
 DROP TABLE IF EXISTS "vehicule";
 DROP TABLE IF EXISTS "itineraire";
 DROP TABLE IF EXISTS "lieu";
+DROP TABLE IF EXISTS "categorie";
 DROP TABLE IF EXISTS "itineraire";
 DROP TABLE IF EXISTS "historique_prix_itineraire";
 DROP TABLE IF EXISTS "depart";
@@ -52,9 +53,11 @@ CREATE TABLE depart (
     id_depart INTEGER PRIMARY KEY AUTOINCREMENT,
     id_vehicule INTEGER NOT NULL,
     id_itineraire INTEGER NOT NULL,
+    id_categorie INTEGER NOT NULL,
     date_depart DATETIME NOT NULL,
 
     FOREIGN KEY (id_vehicule) REFERENCES vehicule(id_vehicule),
+    FOREIGN KEY (id_categorie) REFERENCES categorie(id_categorie),
     FOREIGN KEY (id_itineraire) REFERENCES itineraire(id_itineraire)
 );
 
@@ -78,7 +81,10 @@ CREATE TABLE reservation (
     FOREIGN KEY (id_client) REFERENCES client(id_client)
 );
 
-
+CREATE TABLE categorie(
+    id_categorie INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle VARCHAR(20)
+);
 -- view pour les noms de lieux des itineraires
 CREATE view v_lieux_itineraire as
 SELECT i.id_itineraire as id_itineraire, l1.libelle as lieu_depart, l2.libelle as lieu_arrivee FROM itineraire i 
@@ -89,10 +95,14 @@ ON i.id_lieu_arrivee = l2.id_lieu;
 
 -- view pour les noms de lieux de trajet
 CREATE VIEW v_depart as 
-SELECT i.id_itineraire as id_itineraire , l1.libelle as lieu_depart, l2.libelle as lieu_arrivee , d.date_depart ,d.id_depart
+SELECT i.id_itineraire as id_itineraire , l1.libelle as lieu_depart, l2.libelle as lieu_arrivee ,
+    c.libelle AS categorie,
+ d.date_depart ,d.id_depart
 FROM depart d
 JOIN itineraire i 
     ON d.id_itineraire = i.id_itineraire
+JOIN categorie c 
+    ON d.id_categorie = c.id_categorie
 JOIN lieu l1
     ON i.id_lieu_depart = l1.id_lieu
 JOIN lieu l2 
@@ -154,6 +164,7 @@ SELECT
     ld.libelle as lieu_depart,
     la.libelle AS lieu_arriver,
     v.libelle AS vehicule,
+    c.libelle AS categorie,
     DATE(d.date_depart) AS date_depart,
     TIME(d.date_depart) AS heure_depart,
     v.nombre_place AS capacite,
@@ -162,7 +173,9 @@ SELECT
         AS places_restantes
 FROM depart d
 JOIN vehicule v
-    ON d.id_vehicule = v.id_vehicule
+ON d.id_vehicule = v.id_vehicule
+JOIN categorie c
+ON d.id_categorie = c.id_categorie
 JOIN itineraire i
     ON d.id_itineraire = i.id_itineraire
 JOIN lieu ld

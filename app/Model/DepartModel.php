@@ -48,4 +48,23 @@ public function findAllByItineraire(int $idItineraire): array
         ]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function addDepart(int $id_vehicule,
+                              int $id_itineraire,
+                              int $id_categorie,
+                              string $date_depart)
+    {
+        $sql = "INSERT INTO depart(id_vehicule, id_itineraire,id_categorie, date_depart) 
+        VALUES (id_vehicule := vehicule,id_itineraire:= itineraire,id_categorie:=categorie,date_depart:=date_depart)";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(
+            [
+                'vehicule' =>$id_vehicule,
+                'itineraire' =>$id_itineraire,
+                'categorie' =>$id_categorie,
+                'date_depart' =>$date_depart,
+            ]
+            );
+        
+    }
 }

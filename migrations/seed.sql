@@ -17,6 +17,11 @@ INSERT INTO itineraire (id_lieu_depart, id_lieu_arrivee) VALUES
 (1, 3),
 (1, 4);
 
+-- Categorie
+INSERT INTO categorie(id_categorie,libelle)
+VALUES
+(1,'Vip'),
+(2,'Standard');
 
 INSERT INTO historique_prix_itineraire
 (id_itineraire, prix_unitaire, date_application) VALUES
@@ -36,22 +41,22 @@ INSERT INTO client (nom, telephone, email) VALUES
 
 
 -- Départs de test
-INSERT INTO depart (id_vehicule, id_itineraire, date_depart) VALUES
+INSERT INTO depart (id_vehicule, id_itineraire,id_categorie, date_depart) VALUES
 
 -- Départs vers Antsirabe
-(1, 1, '2026-12-20 06:00:00'),
-(2, 1, '2026-12-20 08:00:00'),
-(3, 1, '2026-12-21 07:00:00'),
+(1, 1,1 ,'2026-12-20 06:00:00'),
+(2, 1,2 ,'2026-12-20 08:00:00'),
+(3, 1,1 ,'2026-12-21 07:00:00'),
 
 -- Départs vers Toamasina
-(1, 2, '2026-12-20 05:00:00'),
-(2, 2, '2026-12-21 06:00:00'),
-(3, 2, '2026-12-22 07:00:00'),
+(1, 2,1, '2026-12-20 05:00:00'),
+(2, 2,1, '2026-12-21 06:00:00'),
+(3, 2,2, '2026-12-22 07:00:00'),
 
 -- Départs vers Mahajanga
-(1, 3, '2026-12-20 04:00:00'),
-(2, 3, '2026-12-21 05:00:00'),
-(3, 3, '2026-12-22 06:00:00');
+(1, 3,2, '2026-12-20 04:00:00'),
+(2, 3,2, '2026-12-21 05:00:00'),
+(3, 3,1, '2026-12-22 06:00:00');
 
 
 -- Réservations de test
@@ -82,3 +87,4 @@ VALUES
 ('admin', '$2y$12$FHevZ1GjzIIi7Kv.yZjKaOFz4SYelw0SOill9K5rANbeJbAPxUyK6', 1),
 ('gestionnaire', '$2y$12$jwiXUUGbp.TZxL0cwm.RcOg9yj7m6RF.F4hgGadSLpR4Yx3g3koQG', 2),
 ('employe', '$2y$12$HF3SCCun/7R5gCvRLUAEWesxTvSqNCRywhKnhJIK69hLBEcREpJKW', 3);
+
