@@ -7,6 +7,6 @@
 </head>
 <body>
     <p>Vous n'etes pas autorise a utiliser cette fonctionnalite</p>
-    <a href="/accueil">Cliquer pour revenir a l'accueil</a>
+    <a href="/">Cliquer pour revenir a l'accueil</a>
 </body>
 </html>
