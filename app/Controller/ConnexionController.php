@@ -18,7 +18,10 @@ class ConnexionController
 
     public function index()
     {
-        Flight::render('connexion/connexion.php');
+        if (isset($_SESSION['utilisateur']))
+            $this->app->redirect('/accueil');
+        else 
+            $this->app->render('connexion/connexion.php');
     }
 
     public function login()
@@ -48,7 +51,7 @@ class ConnexionController
 
     public function deconnexion()
     {
-        Flight::session()->clear();
+        session_destroy();
         Flight::redirect('/');
     }
 }

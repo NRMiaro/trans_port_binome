@@ -75,9 +75,12 @@ $isActive = static function (string $path) use ($currentPath): bool {
                 class="<?= $isActive('/reservation') ? 'active' : '' ?>"
                 <?= $isActive('/reservation') ? 'aria-current="page"' : '' ?>
             >
-                Réservationsx
+                Réservations
             </a>
         </nav>
+        <a href="<?= isset($_SESSION['utilisateur']) ? '/logout' : '/' ?>">
+            <?= isset($_SESSION['utilisateur']) ? 'Se deconnecter' : 'Se connecter' ?>
+        </a>
     </div>
 </header>
 

@@ -4,24 +4,25 @@ namespace App\Middleware;
 
 use flight\Engine;
 
-abstract class RoleMiddleware
+class RoleMiddleware
 {
-    protected string $role;
-    private Engine $app;
-
-    public function __construct(Engine $app)
+    public function __construct(
+        private Engine $app, 
+        private array $rolesAutorises)
     {
         $this->app = $app;
+        $this->rolesAutorises = $rolesAutorises;
     }
-
 
     public function before(array $params): void
     {
         $user = $_SESSION['utilisateur'] ?? null;
         if (
-            !$user || !isset($user['role']) || strtolower($user['role']) !== strtolower($this->role)
+            !$user ||
+            !in_array($user['role'] ?? null, $this->rolesAutorises, true)
         ) {
-            $this->app->render('errors/unauthorized'); // page qui affiche qu'on n'a pas acces a la route
+            $this->app->response()->status(403);
+            $this->app->render('errors/unauthorized');
             exit;
         }
     }

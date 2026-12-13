@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
@@ -9,23 +9,42 @@
 
 <body>
     <h1>Liste des clients</h1>
-    <table>
+
+    <table border="1">
         <thead>
             <tr>
-                <td>Nom</td>
-                <td>Numero de telephone</td>
+                <th>ID</th>
+                <th>Nom complet</th>
+                <th>Action</th>
             </tr>
         </thead>
+
         <tbody>
             <?php foreach ($clients as $c): ?>
                 <tr>
-                    <td><?= $c['nom'] ?></td>
-                    <td><?= $c['telephone'] ?></td>
+                    <td><?= (int) $c['id_client'] ?></td>
+                    <td><?= htmlspecialchars($c['nom']) ?></td>
+                    <td>
+                        <a href="/gestion/clients/<?= (int) $c['id_client'] ?>">
+                            Voir plus
+                        </a>
+
+                        <a href="/gestion/clients/update/<?= (int) $c['id_client'] ?>">
+                            Modifier
+                        </a>
+
+                        <form
+                            action="/gestion/clients/delete/<?= (int) $c['id_client'] ?>"
+                            method="POST"
+                            class="form-delete-client">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
-
     </table>
+    <script src="/js/clients.js" defer></script>
 </body>
 
 </html>
