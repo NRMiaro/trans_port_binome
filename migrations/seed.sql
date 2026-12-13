@@ -24,10 +24,10 @@ VALUES
 (2,'Standard');
 
 INSERT INTO historique_prix_itineraire
-(id_itineraire, prix_unitaire, date_application) VALUES
-(1, 25000, '2026-01-01 08:00:00'),
-(2, 40000, '2026-01-01 08:00:00'),
-(3, 50000, '2026-01-01 08:00:00');
+(id_itineraire, prix_unitaire, id_categorie, date_application) VALUES
+(1, 25000, 1, '2026-01-01 08:00:00'),
+(2, 40000, 1, '2026-01-01 08:00:00'),
+(3, 50000, 2, '2026-01-01 08:00:00');
 
 
 -- Clients
