@@ -20,6 +20,9 @@ class CategorieModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public funcio
+    public function addCategorie(int $id,string $libelle){
+        $stmt = $this->db->prepare("INSERT INTO categorie values (id_categorie := id,libelle := libelle)");
+        $stmt->execute(['id'=> $id,'libelle' => $libelle]);
+    }
 }
 ?>

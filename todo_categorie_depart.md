@@ -9,14 +9,14 @@ ETAPE 1 : Creation des tables (En cours)
 -[x] Test si tout va bien
 
 ETAPE 2 : Creation des entiter 
--[] Creation du CategorieModel 
+-[x] Creation du CategorieModel 
     *[x] Avec les crud findAll et findById
-    *[] ajout de categorie 
+    *[x] ajout de categorie 
 
--[] Modification du DepartModel
-    *[] modificaiton des requete necessaire
-    *[] ajout de la fonction ajouterDepart 
-    *[] Modification ou ajout  de la fonction detailleDepart 
+-[x] Modification du DepartModel
+    *[x] modificaiton des requete necessaire
+    *[x] ajout de la fonction ajouterDepart 
+    *[x] Modification ou ajout  de la fonction detailleDepart 
 
 ETAPE 3 : Gestion des routes
 -[] Ajouter les routes necessairent au categorie si necessaire 
@@ -30,3 +30,8 @@ ETAPE 5 : Interface
 -[] Creation de la page Liste des depart avec leur categorie
 -[] Creation de la page d'ajout et modification de depart 
 -[] Creation de la page detail d'un depart 
+
+
+ETAPE 6 : Faire le test de tout les fonctions si tout marche 
+- [] Test d'ajout de depart
+- [] Test pour voir le detail d'un depart 
