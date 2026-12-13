@@ -33,6 +33,7 @@ $router->group('', function (Router $router) use ($app) {
     $router->post('/login', [ConnexionController::class, 'login']);
 
     $router->get('/accueil', [ItineraireController::class, 'listeItineraire']);
+    $router->get('/depart', [DepartController::class, 'listeDepart']);
 
 
     // ==============================================

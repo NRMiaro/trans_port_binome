@@ -19,15 +19,14 @@ ETAPE 2 : Creation des entiter
     *[x] Modification ou ajout  de la fonction detailleDepart 
 
 ETAPE 3 : Gestion des routes
--[] Ajouter les routes necessairent au categorie si necessaire 
+-[x] Ajouter les routes necessairent au depart si necessaire 
 
 
 ETAPE 4  : Controlleur 
--[]  Creation du CategorieController si necessaire 
 -[]  Modification du DepartController si necessaire 
 
 ETAPE 5 : Interface 
--[] Creation de la page Liste des depart avec leur categorie
+-[x] Creation de la page Liste des depart avec leur categorie
 -[] Creation de la page d'ajout et modification de depart 
 -[] Creation de la page detail d'un depart 
 

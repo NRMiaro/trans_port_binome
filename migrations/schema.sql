@@ -93,10 +93,14 @@ ON i.id_lieu_arrivee = l2.id_lieu;
 
 -- view pour les noms de lieux de trajet
 CREATE VIEW v_depart as 
-SELECT i.id_itineraire as id_itineraire , l1.libelle as lieu_depart, l2.libelle as lieu_arrivee , d.date_depart ,d.id_depart
+SELECT i.id_itineraire as id_itineraire , l1.libelle as lieu_depart, l2.libelle as lieu_arrivee ,
+    c.libelle AS categorie,
+ d.date_depart ,d.id_depart
 FROM depart d
 JOIN itineraire i 
     ON d.id_itineraire = i.id_itineraire
+JOIN categorie c 
+    ON d.id_categorie = c.id_categorie
 JOIN lieu l1
     ON i.id_lieu_depart = l1.id_lieu
 JOIN lieu l2 
