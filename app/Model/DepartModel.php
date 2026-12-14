@@ -13,7 +13,40 @@ class DepartModel
 
     public function findAll(): array
     {
-        $stmt = $this->db->query("SELECT * FROM depart");
+        $sql = "SELECT
+                    d.id_depart,
+                    d.id_itineraire,
+                    d.id_vehicule,
+                    d.id_categorie,
+                    d.date_depart,
+                    ld.libelle AS lieu_depart,
+                    la.libelle AS lieu_arrivee,
+                    (ld.libelle || ' → ' || la.libelle) AS libelle_itineraire,
+                    v.libelle AS vehicule,
+                    v.nombre_place AS capacite,
+                    COALESCE(res.places_reservees, 0) AS places_reservees,
+                    (v.nombre_place - COALESCE(res.places_reservees, 0)) AS places_restantes,
+                    c.libelle AS categorie
+                FROM depart d
+                JOIN itineraire i
+                    ON d.id_itineraire = i.id_itineraire
+                JOIN lieu ld
+                    ON i.id_lieu_depart = ld.id_lieu
+                JOIN lieu la
+                    ON i.id_lieu_arrivee = la.id_lieu
+                JOIN vehicule v
+                    ON d.id_vehicule = v.id_vehicule
+                JOIN categorie c
+                    ON d.id_categorie = c.id_categorie
+                LEFT JOIN (
+                    SELECT id_depart, SUM(nombre_places) AS places_reservees
+                    FROM reservation
+                    GROUP BY id_depart
+                ) res
+                    ON d.id_depart = res.id_depart
+                ORDER BY d.date_depart ASC";
+
+        $stmt = $this->db->query($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
