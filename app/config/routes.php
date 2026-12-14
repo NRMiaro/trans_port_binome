@@ -51,11 +51,10 @@ $router->group('', function (Router $router) use ($app) {
     $router->group('', function (Router $router) use ($app) {
         $router->get('/logout', [ConnexionController::class, 'deconnexion']);
         $router->get('/detail/itineraire/@id', [ItineraireController::class, 'listeTrajetItineraire']);
-        $router->get('/formClient', [ClientController::class, 'index']);
         $router->post('/clients', [ClientController::class, 'ajoutClient']);
         $router->get('/depart/@id', [ReservationController::class, 'liste_depart']);
         $router->get('/client/recherche', [ReservationController::class, 'rechercher']);
-
+        
         // ==========================================
         // RÉSERVATIONS
         // ==========================================
@@ -63,24 +62,25 @@ $router->group('', function (Router $router) use ($app) {
             $router->get('', [ReservationController::class, 'index']);
             $router->get('/depart/@id', [ReservationController::class, 'formulaireReservation']);
             $router->post('/ajouter', [ReservationController::class, 'ajouter']);
-        });
-
-
-        // ==========================================
+            });
+            
+            
+            // ==========================================
         // ADMINISTRATEUR
         // ==========================================
         $router->group('/admin', function (Router $router) use ($app) {
             $router->get('', function () use ($app) {
                 $app->render('admin/index');
-            });
+                });
         }, [new RoleMiddleware($app, ['admin'])]);
-
+        
         // ==========================================
         // GESTIONNAIRE
         // ==========================================
         $router->group('/gestion', function (Router $router) {
             $router->group('/clients', function (Router $router) {
                 $router->get('', [ClientController::class, 'index']);
+                $router->get('/ajout', [ClientController::class, 'ajoutForm']);
                 $router->get('/@id', [ClientController::class, 'detailler']);
                 $router->get('/update/@id', [ClientController::class, 'updateForm']);
                 $router->post('/update/@id', [ClientController::class, 'update']);

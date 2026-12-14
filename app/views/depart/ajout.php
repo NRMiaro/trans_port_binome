@@ -1,98 +1,106 @@
 <?php
-$liste_itineraire = $itineraire;
-$liste_vehicule = $vehicule;
-$liste_categorie = $categorie;
+
+$pageTitle = 'Nouveau départ';
+$liste_itineraire = is_array($itineraire ?? null) ? $itineraire : [];
+$liste_vehicule   = is_array($vehicule ?? null) ? $vehicule : [];
+$liste_categorie  = is_array($categorie ?? null) ? $categorie : [];
+
+require __DIR__ . '/../includes/header.php';
+
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
+<section class="gb-page">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ajout de depart</title>
-</head>
-
-<body>
-
-    <h1>Page d'ajout de depart</h1>
-
-    <form action="/ajout/depart" method="POST">
-
-        <!-- ITINERAIRE -->
+    <div class="gb-page-header">
         <div>
-            <label for="itineraire">Itineraire :</label>
-
-            <select name="id_itineraire" id="itineraire" required>
-                <option value="">-- Choisir un itineraire --</option>
-
-                <?php foreach ($liste_itineraire as $trajet): ?>
-                    <option value="<?= htmlspecialchars($trajet['id_itineraire']) ?>">
-                        <?= htmlspecialchars($trajet['lieu_depart']) ?>
-                        →
-                        <?= htmlspecialchars($trajet['lieu_arrivee']) ?>
-                    </option>
-                <?php endforeach; ?>
-
-            </select>
+            <h1>Nouveau départ</h1>
+            <p class="gb-subtitle">
+                Planifiez un départ en associant un itinéraire, un véhicule, une catégorie et un horaire.
+            </p>
         </div>
+        <a href="/depart" class="gb-btn gb-btn-secondary">
+            Retour aux départs
+        </a>
+    </div>
 
-        <br>
+    <section class="gb-card gb-form-card">
 
-        <!-- VEHICULE -->
-        <div>
-            <label for="vehicule">Vehicule :</label>
+        <form action="/ajout/depart" method="POST" class="gb-form">
 
-            <select name="id_vehicule" id="vehicule" required>
-                <option value="">-- Choisir un vehicule --</option>
+            <!-- ITINÉRAIRE -->
+            <div class="gb-form-group">
+                <label for="itineraire" class="gb-label">Itinéraire</label>
+                <select name="id_itineraire" id="itineraire" class="gb-select" required>
+                    <option value="">-- Choisir un itinéraire --</option>
+                    <?php foreach ($liste_itineraire as $trajet): ?>
+                        <?php
+                            $idIti      = (string) ($trajet['id_itineraire'] ?? '');
+                            $lieuDepart = (string) ($trajet['lieu_depart'] ?? '');
+                            $lieuArrivee = (string) ($trajet['lieu_arrivee'] ?? '');
+                        ?>
+                        <option value="<?= htmlspecialchars($idIti) ?>">
+                            <?= htmlspecialchars($lieuDepart) ?> → <?= htmlspecialchars($lieuArrivee) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
-                <?php foreach ($liste_vehicule as $v): ?>
-                    <option value="<?= htmlspecialchars($v['id_vehicule']) ?>">
-                        <?= htmlspecialchars($v['libelle']) ?>
-                        (<?= htmlspecialchars($v['nombre_place']) ?> places)
-                    </option>
-                <?php endforeach; ?>
+            <!-- VÉHICULE -->
+            <div class="gb-form-group">
+                <label for="vehicule" class="gb-label">Véhicule</label>
+                <select name="id_vehicule" id="vehicule" class="gb-select" required>
+                    <option value="">-- Choisir un véhicule --</option>
+                    <?php foreach ($liste_vehicule as $v): ?>
+                        <?php
+                            $idVeh  = (string) ($v['id_vehicule'] ?? '');
+                            $libVeh = (string) ($v['libelle'] ?? '');
+                            $nbPl   = (string) ($v['nombre_place'] ?? '');
+                        ?>
+                        <option value="<?= htmlspecialchars($idVeh) ?>">
+                            <?= htmlspecialchars($libVeh) ?> (<?= htmlspecialchars($nbPl) ?> places)
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
-            </select>
-        </div>
+            <!-- CATÉGORIE -->
+            <div class="gb-form-group">
+                <label for="categorie" class="gb-label">Catégorie</label>
+                <select name="id_categorie" id="categorie" class="gb-select" required>
+                    <option value="">-- Choisir une catégorie --</option>
+                    <?php foreach ($liste_categorie as $c): ?>
+                        <?php
+                            $idCat  = (string) ($c['id_categorie'] ?? '');
+                            $libCat = (string) ($c['libelle'] ?? '');
+                        ?>
+                        <option value="<?= htmlspecialchars($idCat) ?>">
+                            <?= htmlspecialchars($libCat) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
-        <br>
+            <!-- DATE ET HEURE -->
+            <div class="gb-form-group">
+                <label for="date_depart" class="gb-label">Date et heure du départ</label>
+                <input
+                    type="datetime-local"
+                    name="date_depart"
+                    id="date_depart"
+                    class="gb-input"
+                    required
+                >
+            </div>
 
-        <!-- CATEGORIE -->
-        <div>
-            <label for="categorie">Catégorie :</label>
+            <div class="gb-form-actions">
+                <a href="/depart" class="gb-btn gb-btn-secondary">Annuler</a>
+                <button type="submit" class="gb-btn gb-btn-primary">Ajouter le départ</button>
+            </div>
 
-            <select name="id_categorie" id="categorie" required>
-                <option value="">-- Choisir une catégorie --</option>
+        </form>
 
-                <?php foreach ($liste_categorie as $c): ?>
-                    <option value="<?= htmlspecialchars($c['id_categorie']) ?>">
-                        <?= htmlspecialchars($c['libelle']) ?>
-                    </option>
-                <?php endforeach; ?>
+    </section>
 
-            </select>
-        </div>
+</section>
 
-        <br>
-
-        <!-- DATE ET HEURE -->
-        <div>
-            <label for="date_depart">Date et heure du depart :</label>
-
-            <input
-                type="datetime-local"
-                name="date_depart"
-                id="date_depart"
-                required
-            >
-        </div>
-
-        <br>
-
-        <button type="submit">Ajouter le depart</button>
-
-    </form>
-
-</body>
-</html>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

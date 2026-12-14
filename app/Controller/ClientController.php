@@ -23,6 +23,10 @@ class ClientController
         ]);
     }
 
+    public function ajoutForm(){
+        Flight::render('client/ajout-client');
+    }
+
     public function ajoutClient()
     {
 
