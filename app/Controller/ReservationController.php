@@ -1,9 +1,11 @@
 <?php
+
 namespace App\Controller;
+
 use App\Model\ClientModel;
 use App\Model\DepartModel;
-use App\Model\ReservationModel;
 use App\Model\ItineraireModel;
+use App\Model\ReservationModel;
 use Flight;
 
 class ReservationController
@@ -21,35 +23,48 @@ class ReservationController
         $id_itineraire = (int) $id;
         $depart = new DepartModel(Flight::db());
         $liste = $depart->findAllByItineraire($id_itineraire);
-        Flight::render('reservation/liste_depart.php', ['liste' => $liste]);
+
+        Flight::render('reservation/liste_depart.php', [
+            'liste' => $liste,
+            'id_itineraire' => $id_itineraire,
+        ]);
     }
 
     public function formulaireReservation($id)
     {
         $id_depart = (int) $id;
-        $depart = new DepartModel(Flight::db());
-        $liste = $depart->findById($id_depart);
+        $departModel = new DepartModel(Flight::db());
+        $depart = $departModel->findById($id_depart);
 
-        $client = new ClientModel(Flight::db());
-        $liste_client = $client->findAll();
+        if (!$depart) {
+            Flight::halt(404, "Départ introuvable ou indisponible.");
+            return;
+        }
+
+        $clientModel = new ClientModel(Flight::db());
+        $liste_client = $clientModel->findAll();
 
         Flight::render('reservation/formulaire.php', [
-            'depart' => $liste,
-            'liste' => $liste_client
+            'depart' => $depart,
+            'liste'  => $liste_client,
         ]);
     }
+
     public function ajouter()
     {
         $data = Flight::request()->data;
 
-        $id_depart = (int) $data->id_depart;
-        $id_client = (int) $data->id_client;
-        $nombre_places = (int) $data->nombre_places;
+        $id_depart     = (int) ($data->id_depart ?? 0);
+        $id_client     = (int) ($data->id_client ?? 0);
+        $nombre_places = (int) ($data->nombre_places ?? 0);
+
+        if ($id_depart <= 0 || $id_client <= 0 || $nombre_places <= 0) {
+            Flight::halt(400, "Veuillez renseigner un départ, un client et un nombre de places valide.");
+            return;
+        }
 
         try {
-
             $reservation = new ReservationModel(Flight::db());
-
             $id_reservation = $reservation->ajouterReservation(
                 $id_client,
                 $id_depart,
@@ -58,19 +73,19 @@ class ReservationController
             );
 
             Flight::render('reservation/confirmation.php', [
-                'id_reservation' => $id_reservation
+                'id_reservation' => $id_reservation,
+                'id_depart'      => $id_depart,
+                'id_client'      => $id_client,
+                'nombre_places'  => $nombre_places,
             ]);
-
         } catch (\Throwable $e) {
-
             Flight::halt(400, $e->getMessage());
-
         }
     }
 
     public function rechercher()
     {
-        $recherche = trim(Flight::request()->query->recherche ?? '');
+        $recherche = trim((string) (Flight::request()->query->recherche ?? ''));
 
         if ($recherche === '') {
             Flight::json([]);
@@ -78,10 +93,8 @@ class ReservationController
         }
 
         $client = new ClientModel(Flight::db());
-
         $resultat = $client->recherche($recherche);
 
         Flight::json($resultat);
     }
 }
-?>
