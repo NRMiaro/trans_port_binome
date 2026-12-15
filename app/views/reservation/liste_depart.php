@@ -1,9 +1,23 @@
 <?php
 
-$pageTitle = 'Réserver — Itinéraires';
-$liste_itineraire = is_array($liste ?? null) ? $liste : [];
+$pageTitle = 'Départs disponibles';
+$liste_depart = is_array($liste ?? null) ? $liste : [];
 
 require __DIR__ . '/../includes/header.php';
+
+$formaterDateHeure = static function (?string $dateStr): array {
+    if (!$dateStr) {
+        return ['date' => '—', 'heure' => '—'];
+    }
+    $ts = strtotime($dateStr);
+    if ($ts === false) {
+        return ['date' => $dateStr, 'heure' => '—'];
+    }
+    return [
+        'date'  => date('d/m/Y', $ts),
+        'heure' => date('H:i', $ts),
+    ];
+};
 
 ?>
 
@@ -11,75 +25,66 @@ require __DIR__ . '/../includes/header.php';
 
     <div class="gb-page-header">
         <div>
-            <h1>Choisir un itinéraire</h1>
+            <h1>Départs disponibles</h1>
             <p class="gb-subtitle">
-                Sélectionnez une liaison pour consulter les départs ouverts à la réservation.
+                Choisissez un départ pour procéder à la réservation des places.
             </p>
         </div>
-        <a href="/depart" class="gb-btn gb-btn-secondary">
-            Voir tous les départs
+        <a href="/reservation" class="gb-btn gb-btn-secondary">
+            Changer d'itinéraire
         </a>
     </div>
 
     <section class="gb-card">
-        <div class="gb-toolbar">
-            <label class="gb-search-box" aria-label="Rechercher un itinéraire">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
-                    <circle cx="10.8" cy="10.8" r="6.3"></circle>
-                    <path d="m16 16 4.5 4.5"></path>
-                </svg>
-                <input
-                    type="search"
-                    id="rechercheItineraireResa"
-                    class="gb-search-input"
-                    placeholder="Rechercher une ville de départ ou d'arrivée..."
-                >
-            </label>
-
-            <span class="gb-muted gb-mono" id="compteurItinerairesResa">
-                <?= count($liste_itineraire) ?> itinéraire(s)
-            </span>
-        </div>
-
         <div class="gb-table-wrap">
-            <table class="gb-table" id="tableItinerairesResa">
+            <table class="gb-table">
                 <thead>
                     <tr>
-                        <th>Identifiant</th>
-                        <th>Itinéraire</th>
+                        <th>Départ</th>
+                        <th>Trajet</th>
+                        <th>Catégorie</th>
+                        <th>Date &amp; heure</th>
                         <th class="gb-text-right">Action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php if (empty($liste_itineraire)): ?>
+                    <?php if (empty($liste_depart)): ?>
                         <tr>
-                            <td colspan="3" class="gb-empty-cell">
-                                Aucun itinéraire disponible pour le moment.
+                            <td colspan="5" class="gb-empty-cell">
+                                Aucun départ programmé pour cet itinéraire.
                             </td>
                         </tr>
                     <?php else: ?>
-                        <?php foreach ($liste_itineraire as $itineraire): ?>
+                        <?php foreach ($liste_depart as $depart): ?>
                             <?php
-                                $idIti = (int) ($itineraire['id_itineraire'] ?? 0);
-                                $lieuDepart = (string) ($itineraire['lieu_depart'] ?? '');
-                                $lieuArrivee = (string) ($itineraire['lieu_arrivee'] ?? '');
+                                $idDepart = (int) ($depart['id_depart'] ?? 0);
+                                $lieuDepart = (string) ($depart['lieu_depart'] ?? '');
+                                $lieuArrivee = (string) ($depart['lieu_arrivee'] ?? ($depart['lieu_arriver'] ?? ''));
+                                $categorie = (string) ($depart['categorie'] ?? '');
+                                $dt = $formaterDateHeure($depart['date_depart'] ?? null);
                             ?>
-                            <tr
-                                class="gb-iti-resa-row"
-                                data-search="<?= htmlspecialchars(strtolower('iti-' . $idIti . ' ' . $lieuDepart . ' ' . $lieuArrivee)) ?>"
-                            >
+                            <tr>
                                 <td>
-                                    <span class="gb-mono gb-strong">#ITI-<?= $idIti ?></span>
+                                    <span class="gb-mono gb-strong">#DEP-<?= $idDepart ?></span>
                                 </td>
                                 <td>
                                     <strong><?= htmlspecialchars($lieuDepart) ?> → <?= htmlspecialchars($lieuArrivee) ?></strong>
                                 </td>
+                                <td>
+                                    <span class="gb-badge gb-badge-open">
+                                        <?= htmlspecialchars($categorie) ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="gb-mono"><?= htmlspecialchars($dt['date']) ?></span>
+                                    <span class="gb-mono gb-strong">· <?= htmlspecialchars($dt['heure']) ?></span>
+                                </td>
                                 <td class="gb-text-right">
                                     <a
-                                        href="/depart/<?= $idIti ?>"
+                                        href="/reservation/depart/<?= $idDepart ?>"
                                         class="gb-btn gb-btn-primary gb-btn-sm"
                                     >
-                                        Voir les départs
+                                        Réserver
                                     </a>
                                 </td>
                             </tr>
@@ -88,34 +93,13 @@ require __DIR__ . '/../includes/header.php';
                 </tbody>
             </table>
         </div>
+
+        <div class="gb-table-footer gb-muted">
+            <span><?= count($liste_depart) ?> départ(s)</span>
+            <span>Horaires au format 24h</span>
+        </div>
     </section>
 
 </section>
-
-<script>
-(function () {
-    const input = document.getElementById('rechercheItineraireResa');
-    const rows = document.querySelectorAll('.gb-iti-resa-row');
-    const compteur = document.getElementById('compteurItinerairesResa');
-
-    if (!input) return;
-
-    input.addEventListener('input', () => {
-        const q = input.value.trim().toLowerCase();
-        let visibles = 0;
-
-        rows.forEach((row) => {
-            const haystack = row.getAttribute('data-search') || '';
-            const show = q === '' || haystack.includes(q);
-            row.style.display = show ? '' : 'none';
-            if (show) visibles++;
-        });
-
-        if (compteur) {
-            compteur.textContent = visibles + ' itinéraire(s)';
-        }
-    });
-})();
-</script>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
