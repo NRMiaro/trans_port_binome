@@ -14,6 +14,7 @@ class ReservationControllerV1
         Flight::json($liste);
     }
 
+
     public static function lire(int $id): void
     {
         $model = new ReservationModel(Flight::db());
