@@ -16,7 +16,7 @@ class LieuModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function findById(int $id): array|false
+    public function findById($id): array|false
     {
         $stmt = $this->db->prepare(
             "SELECT * FROM lieu WHERE id_lieu = :id"

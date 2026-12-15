@@ -3,6 +3,9 @@
 use App\api\v1\ReservationControllerV1;
 
 Flight::group('/api/v1', function(){
-    Flight::route('GET /reservation', [ReservationControllerV1::class, 'lister']);
-    Flight::route('GET /reservation/@id', [ReservationControllerV1::class, 'lire']);
+    Flight::route('GET /commandes', [ReservationControllerV1::class, 'lister']);
+    Flight::route('GET /commandes/@id', [ReservationControllerV1::class, 'lire']);
+    Flight::route('POST /commandes', [ReservationControllerV1::class, 'creer']);
+    Flight::route('PUT /commandes/@id', [ReservationControllerV1::class, 'modifier']);
+    Flight::route('DELETE /commandes/@id', [ReservationControllerV1::class, 'supprimer']);
 });
