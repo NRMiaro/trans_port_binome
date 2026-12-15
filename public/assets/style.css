@@ -546,3 +546,11 @@ h2, .gb-headline-md {
   font-size: 12px;
   font-weight: 500;
 }
+
+.gb-search-results {
+  margin-top: 6px;
+}
+
+.gb-search-results:empty {
+  display: none;
+}

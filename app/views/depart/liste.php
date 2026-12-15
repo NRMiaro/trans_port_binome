@@ -28,7 +28,7 @@ $formaterDateHeure = static function (?string $dateStr): array {
 
     <div class="gb-page-header">
         <div>
-            <h1>Départs du jour</h1>
+            <h1>Liste des départs</h1>
             <p class="gb-subtitle">
                 Suivi des départs planifiés, véhicules affectés et disponibilité des places.
             </p>

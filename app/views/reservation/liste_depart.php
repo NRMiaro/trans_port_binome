@@ -1,40 +1,105 @@
 <?php
-$liste_depart = $liste;
-var_dump($liste_depart);
+
+$pageTitle = 'Départs disponibles';
+$liste_depart = is_array($liste ?? null) ? $liste : [];
+
+require __DIR__ . '/../includes/header.php';
+
+$formaterDateHeure = static function (?string $dateStr): array {
+    if (!$dateStr) {
+        return ['date' => '—', 'heure' => '—'];
+    }
+    $ts = strtotime($dateStr);
+    if ($ts === false) {
+        return ['date' => $dateStr, 'heure' => '—'];
+    }
+    return [
+        'date'  => date('d/m/Y', $ts),
+        'heure' => date('H:i', $ts),
+    ];
+};
+
 ?>
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste de depart</title>
-</head>
+<section class="gb-page">
 
-<body>
-    <h1>Liste de depart </h1>
-    <table>
-        <thead>
-            <tr>
-                <th>Trajet</th>
-                <th>categorie</th>
-                <th>Date</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($liste_depart as $depart) { ?>
-                <tr>
-                    <td><?= $depart['lieu_depart'] ?> a <?= $depart['lieu_arrivee'] ?></td>
-                    <td><?= $depart['categorie'] ?></td>
-                    <td><?= $depart['date_depart'] ?></td>
-                    <td><a href="/reservation/depart/<?= $depart['id_depart'] ?>" >Reserver</a></td>
-                </tr>
-            <?php } ?>
+    <div class="gb-page-header">
+        <div>
+            <h1>Départs disponibles</h1>
+            <p class="gb-subtitle">
+                Choisissez un départ pour procéder à la réservation des places.
+            </p>
+        </div>
+        <a href="/reservation" class="gb-btn gb-btn-secondary">
+            Changer d'itinéraire
+        </a>
+    </div>
 
-        </tbody>
-    </table>
+    <section class="gb-card">
+        <div class="gb-table-wrap">
+            <table class="gb-table">
+                <thead>
+                    <tr>
+                        <th>Départ</th>
+                        <th>Trajet</th>
+                        <th>Catégorie</th>
+                        <th>Date &amp; heure</th>
+                        <th class="gb-text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($liste_depart)): ?>
+                        <tr>
+                            <td colspan="5" class="gb-empty-cell">
+                                Aucun départ programmé pour cet itinéraire.
+                            </td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($liste_depart as $depart): ?>
+                            <?php
+                                $idDepart = (int) ($depart['id_depart'] ?? 0);
+                                $lieuDepart = (string) ($depart['lieu_depart'] ?? '');
+                                $lieuArrivee = (string) ($depart['lieu_arrivee'] ?? ($depart['lieu_arriver'] ?? ''));
+                                $categorie = (string) ($depart['categorie'] ?? '');
+                                $dt = $formaterDateHeure($depart['date_depart'] ?? null);
+                            ?>
+                            <tr>
+                                <td>
+                                    <span class="gb-mono gb-strong">#DEP-<?= $idDepart ?></span>
+                                </td>
+                                <td>
+                                    <strong><?= htmlspecialchars($lieuDepart) ?> → <?= htmlspecialchars($lieuArrivee) ?></strong>
+                                </td>
+                                <td>
+                                    <span class="gb-badge gb-badge-open">
+                                        <?= htmlspecialchars($categorie) ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="gb-mono"><?= htmlspecialchars($dt['date']) ?></span>
+                                    <span class="gb-mono gb-strong">· <?= htmlspecialchars($dt['heure']) ?></span>
+                                </td>
+                                <td class="gb-text-right">
+                                    <a
+                                        href="/reservation/depart/<?= $idDepart ?>"
+                                        class="gb-btn gb-btn-primary gb-btn-sm"
+                                    >
+                                        Réserver
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
 
-</body>
+        <div class="gb-table-footer gb-muted">
+            <span><?= count($liste_depart) ?> départ(s)</span>
+            <span>Horaires au format 24h</span>
+        </div>
+    </section>
 
-</html>
+</section>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>
