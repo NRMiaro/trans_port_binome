@@ -50,7 +50,7 @@ class DepartModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function findById(int $id): array|false
+    public function findById($id): array|false
     {
         $stmt = $this->db->prepare(
             "SELECT * FROM v_detail_depart WHERE id_depart = :id"

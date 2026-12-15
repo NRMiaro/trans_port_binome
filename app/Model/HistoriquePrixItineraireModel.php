@@ -16,7 +16,7 @@ class HistoriquePrixItineraireModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function findById(int $id): array|false
+    public function findById($id): array|false
     {
         $stmt = $this->db->prepare(
             "SELECT * FROM historique_prix_itineraire WHERE id = :id"

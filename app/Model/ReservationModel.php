@@ -16,7 +16,7 @@ class ReservationModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function findById(int $id): array|false
+    public function findById($id): array|false
     {
         $stmt = $this->db->prepare(
             "SELECT * FROM reservation WHERE id_reservation = :id"
@@ -25,7 +25,7 @@ class ReservationModel
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function findAllByDepart(int $idDepart): array
+    public function findAllByDepart($idDepart): array
     {
         $stmt = $this->db->prepare(
             "SELECT * FROM reservation WHERE id_depart = :id"
@@ -146,6 +146,121 @@ class ReservationModel
             if ($this->db->inTransaction()) {
                 $this->db->rollBack();
             }
+            throw $e;
+        }
+    }
+
+    public function supprimer(int $id): bool
+    {
+        $stmt = $this->db->prepare(
+            "DELETE FROM reservation WHERE id_reservation = :id"
+        );
+
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    public function modifierReservation(
+        int $id_reservation,
+        int $id_client,
+        int $id_depart,
+        int $nombre_places,
+        string $date_reservation
+    ): bool {
+
+        if ($id_reservation <= 0 || $id_client <= 0 || $id_depart <= 0 || $nombre_places <= 0) {
+            throw new \InvalidArgumentException("Données invalides.");
+        }
+
+        try {
+            $this->db->beginTransaction();
+
+            // Vérifier que la réservation existe
+            $stmt = $this->db->prepare(
+                "SELECT id_reservation FROM reservation WHERE id_reservation = :id"
+            );
+            $stmt->execute(['id' => $id_reservation]);
+
+            if (!$stmt->fetch()) {
+                throw new \RuntimeException("Réservation introuvable.");
+            }
+
+            // Vérifier que le client existe
+            $stmt = $this->db->prepare(
+                "SELECT id_client FROM client WHERE id_client = :id"
+            );
+            $stmt->execute(['id' => $id_client]);
+
+            if (!$stmt->fetch()) {
+                throw new \RuntimeException("Client introuvable.");
+            }
+
+            // Vérifier les places disponibles en excluant la réservation actuelle
+            $sql = "
+            SELECT
+                v.nombre_place,
+                COALESCE(SUM(r.nombre_places), 0) AS places_reservees
+            FROM depart d
+            JOIN vehicule v ON d.id_vehicule = v.id_vehicule
+            LEFT JOIN reservation r
+                ON d.id_depart = r.id_depart
+                AND r.id_reservation != :id_reservation
+            WHERE d.id_depart = :id_depart
+            GROUP BY d.id_depart, v.nombre_place
+        ";
+
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute([
+                'id_reservation' => $id_reservation,
+                'id_depart' => $id_depart
+            ]);
+
+            $depart = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$depart) {
+                throw new \RuntimeException("Départ introuvable.");
+            }
+
+            $places_restantes =
+                (int) $depart['nombre_place'] -
+                (int) $depart['places_reservees'];
+
+            if ($nombre_places > $places_restantes) {
+                throw new \RuntimeException(
+                    "Il ne reste que $places_restantes place(s)."
+                );
+            }
+
+            // Modifier la réservation
+            $sql = "
+            UPDATE reservation
+            SET
+                id_client = :id_client,
+                id_depart = :id_depart,
+                nombre_places = :nombre_places,
+                date_reservation = :date_reservation
+            WHERE id_reservation = :id_reservation
+        ";
+
+            $stmt = $this->db->prepare($sql);
+
+            $stmt->execute([
+                'id_client' => $id_client,
+                'id_depart' => $id_depart,
+                'nombre_places' => $nombre_places,
+                'date_reservation' => $date_reservation,
+                'id_reservation' => $id_reservation
+            ]);
+
+            $this->db->commit();
+
+            return true;
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+
             throw $e;
         }
     }

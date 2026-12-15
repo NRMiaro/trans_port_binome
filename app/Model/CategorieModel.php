@@ -13,7 +13,7 @@ class CategorieModel
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-    public function findById(int $id_categorie)
+    public function findById($id_categorie)
     {
         $stmt = $this->db->prepare("SELECT * FROM categorie WHERE id_categorie := id");
         $stmt->execute(['id'=> $id_categorie]);
