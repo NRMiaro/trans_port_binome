@@ -1,5 +1,6 @@
 <?php
 
+use App\api\Reponse;
 /**
  * Application bootstrap — one robust layout only.
  *
@@ -36,6 +37,13 @@ if (file_exists($configPath) === false) {
 
 // Prefer instance over static facade for testability
 $app = Flight::app();
+Flight::map('notFound', function () {
+    if (str_starts_with(Flight::request()->url, '/api')) {
+        Reponse::erreur('Route introuvable', 404);
+    } else {
+        Flight::render('404.php');
+    }
+});
 
 // Layer 2: literal config.php (Runway config:set / config:get safe)
 $fileConfig = require $configPath;
