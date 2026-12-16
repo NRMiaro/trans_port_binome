@@ -17,6 +17,7 @@ DROP VIEW if exists "v_nombre_place_restante_par_depart";
 DROP VIEW if exists "v_detail_depart";
 DROP TABLE IF EXISTS "utilisateur";
 DROP TABLE IF EXISTS "role";
+DROP TABLE IF EXISTS "statut";
 
 PRAGMA foreign_keys = ON;
 
@@ -53,6 +54,8 @@ CREATE TABLE historique_prix_itineraire (
     UNIQUE (id_itineraire, id_categorie, date_application)
 );
 
+
+
 CREATE TABLE depart (
     id_depart INTEGER PRIMARY KEY AUTOINCREMENT,
     id_vehicule INTEGER NOT NULL,
@@ -88,6 +91,12 @@ CREATE TABLE reservation (
 
 CREATE TABLE categorie(
     id_categorie INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle VARCHAR(20)
+);
+
+
+CREATE TABLE statut(
+    id_statut INTEGER PRIMARY KEY AUTOINCREMENT,
     libelle VARCHAR(20)
 );
 -- view pour les noms de lieux des itineraires
