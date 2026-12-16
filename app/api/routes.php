@@ -10,6 +10,8 @@ Flight::group('/api/v1', function(){
     Flight::route('DELETE /commandes/@id', [ReservationControllerV1::class, 'supprimer']);
 });
 
-Flight::group('/api/v2', function(){
-    
+
+Flight::group('/api/v2', function () {
+    Flight::route('GET /commandes', [CommandeControllerV2::class,'lister']);
+    Flight::route('GET /commandes/@id', [CommandeControllerV2::class, 'lire']);
 });

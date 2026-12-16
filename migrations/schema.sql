@@ -81,11 +81,13 @@ CREATE TABLE client (
 CREATE TABLE reservation (
     id_reservation INTEGER PRIMARY KEY AUTOINCREMENT,
     id_client INTEGER NOT NULL,
+    id_statut INTEGER NOT NULL,
     id_depart INTEGER NOT NULL,
     nombre_places INTEGER NOT NULL CHECK (nombre_places > 0),
     date_reservation DATETIME NOT NULL,
 
     FOREIGN KEY (id_depart) REFERENCES depart(id_depart),
+    FOREIGN KEY (id_statut) REFERENCES statut(id_statut),
     FOREIGN KEY (id_client) REFERENCES client(id_client)
 );
 
