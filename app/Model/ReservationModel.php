@@ -2,13 +2,15 @@
 
 namespace App\Model;
 
+use Database;
 use PDO;
 
 class ReservationModel
 {
     public function __construct(
         private PDO $db
-    ) {}
+    ) {
+    }
 
     public function findAll(): array
     {
@@ -132,9 +134,9 @@ class ReservationModel
 
             $stmt = $this->db->prepare($insertSql);
             $stmt->execute([
-                'id_client'        => $id_client,
-                'id_depart'        => $id_depart,
-                'nombre_places'    => $nombre_places,
+                'id_client' => $id_client,
+                'id_depart' => $id_depart,
+                'nombre_places' => $nombre_places,
                 'date_reservation' => $date_reservation,
             ]);
 
@@ -283,5 +285,30 @@ class ReservationModel
             $erreurs['nombre_places'] = "Le nombre de places doit etre un entier positif";
 
         return $erreurs;
+    }
+
+    public static function lister(?string $statut = null, ?int $limite = null, int $decalage = 0 ): array {
+        $db = Database::getConnection();
+
+        $sql = "SELECT * FROM reservation WHERE 1=1";
+        $params = [];
+
+        if ($statut !== null) {
+            $sql .= " AND statut = :statut";
+            $params['statut'] = $statut;
+        }
+
+        if ($limite !== null) {
+            $sql .= " LIMIT :limite OFFSET :decalage";
+
+            $params['limite'] = $limite;
+            $params['decalage'] = $decalage;
+        }
+
+        $stmt = $db->prepare($sql);
+
+        $stmt->execute($params);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
