@@ -22,6 +22,10 @@ INSERT INTO categorie(id_categorie,libelle)
 VALUES
 (1,'Vip'),
 (2,'Standard');
+INSERT INTO statut(id_statut,libelle)
+VALUES
+(1,'Payee'),
+(2,'Annuler');
 
 INSERT INTO historique_prix_itineraire
 (id_itineraire, prix_unitaire, id_categorie, date_application) VALUES
