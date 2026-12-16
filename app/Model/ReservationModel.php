@@ -264,4 +264,24 @@ class ReservationModel
             throw $e;
         }
     }
+
+    public function valider(array $data)
+    {
+        $erreurs = [];
+        /*
+            id_reservation INTEGER PRIMARY KEY AUTOINCREMENT,
+            id_client INTEGER NOT NULL,
+            id_depart INTEGER NOT NULL,
+            nombre_places INTEGER NOT NULL CHECK (nombre_places > 0),
+        */
+
+        if (!isset($data['id_client']) || (int) ($data['id_client']) < 0)
+            $erreurs['id_client'] = "L'ID du client est obligatoire et doit etre positif";
+        if (!isset($data['id_depart']) || (int) ($data['id_depart']) < 0)
+            $erreurs['id_depart'] = "ID du depart est obligatoire et doit etre positif";
+        if (!isset($data['nombre_places']) || (int) ($data['nombre_places']) < 0)
+            $erreurs['nombre_places'] = "Le nombre de places doit etre un entier positif";
+
+        return $erreurs;
+    }
 }

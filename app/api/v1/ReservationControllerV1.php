@@ -32,14 +32,38 @@ class ReservationControllerV1
     public static function creer()
     {
         $data = json_decode(Flight::request()->getBody(), true);
-        if (!is_array($data)) {
-            Reponse::erreur('Corps JSON invalide', 400);
-        }
+        $model = new ReservationModel(Flight::db());
 
-        $champs = ['id_client', 'id_depart', 'nombre_places'];
-        foreach ($champs as $champ) {
-            if (!isset($data[$champ])) {
-                Reponse::erreur("Le champ $champ est obligatoire", 400);
+        /* === VERIFICATION DES DONNEES ALOHAN'NY ETAPE 5 === */
+        
+        // if (!is_array($data)) {
+        //     Reponse::erreur('Corps JSON invalide', 400);
+        // }
+
+        // $champs = ['id_client', 'id_depart', 'nombre_places'];
+        // foreach ($champs as $champ) {
+        //     if (!isset($data[$champ])) {
+        //         Reponse::erreur("Le champ $champ est obligatoire", 400);
+        //     }
+        // }
+
+        // $idClient = $data['id_client'];
+        // $idDepart = $data['id_depart'];
+        // $nombrePlaces = $data['nombre_places'];
+
+        // if (
+        //     !$idClient || !$idDepart ||
+        //     !$nombrePlaces || $nombrePlaces < 1
+        // ) {
+        //     Reponse::erreur('Les donnees envoyees sont invalides', 400);
+        // }
+
+        /* === VERIFICATION DES DONNEES APRES ETAPE 5 === */
+        $erreurs = $model->valider($data);
+        if (!empty($erreurs)){
+            foreach ($erreurs as $cle => $valeur){
+                Reponse::erreur("$cle: $valeur", 400);
+                return;
             }
         }
 
@@ -47,15 +71,7 @@ class ReservationControllerV1
         $idDepart = $data['id_depart'];
         $nombrePlaces = $data['nombre_places'];
 
-        if (
-            !$idClient || !$idDepart ||
-            !$nombrePlaces || $nombrePlaces < 1
-        ) {
-            Reponse::erreur('Les donnees envoyees sont invalides', 400);
-        }
-
         $dateReservation = $data['date_reservation'] ?? date('Y-m-d H:i:s');
-        $model = new ReservationModel(Flight::db());
         $idReservation = $model->ajouterReservation(
             $idClient,
             $idDepart,
