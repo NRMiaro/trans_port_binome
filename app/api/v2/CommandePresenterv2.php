@@ -1,14 +1,24 @@
 <?php
+
+namespace App\api\v2;
+
 class CommandePresenterV2
 {
     public static function presenter(array $c): array
     {
         return [
-            'id' => (int) $c['id_reservation'],
-            'client' => $c['id_client'],
-            'prix_unitaire' => ['valeur' => (int) $c['prix_unitaire'], 'devise' => 'MGA'],
-            'date_reservation' => $c['date_reservation'],
+            'id' => (int) $c['id'],
+            'client' => $c['client'],
+
+            'montant' => [
+                'valeur' => (int) $c['montant'],
+                'devise' => 'MGA'
+            ],
+
+            'statut' => $c['statut'],
+            'date_commande' => $c['date_cmd']
         ];
     }
 }
+
 ?>
