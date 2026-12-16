@@ -9,3 +9,7 @@ Flight::group('/api/v1', function(){
     Flight::route('PUT /commandes/@id', [ReservationControllerV1::class, 'modifier']);
     Flight::route('DELETE /commandes/@id', [ReservationControllerV1::class, 'supprimer']);
 });
+
+Flight::group('/api/v2', function(){
+    
+});

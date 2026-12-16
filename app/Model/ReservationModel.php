@@ -287,7 +287,8 @@ class ReservationModel
         return $erreurs;
     }
 
-    public static function lister(?string $statut = null, ?int $limite = null, int $decalage = 0 ): array {
+    public static function lister(?string $statut = null, ?int $limite = null, int $decalage = 0): array
+    {
         $db = Database::getConnection();
 
         $sql = "SELECT * FROM reservation WHERE 1=1";
@@ -310,5 +311,23 @@ class ReservationModel
         $stmt->execute($params);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public static function compter(?string $statut = null): int
+    {
+        $db = Database::getConnection();
+
+        $sql = "SELECT COUNT(*) FROM reservation";
+        $params = [];
+
+        if ($statut !== null) {
+            $sql .= " WHERE statut = :statut";
+            $params['statut'] = $statut;
+        }
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute($params);
+
+        return (int) $stmt->fetchColumn();
     }
 }
