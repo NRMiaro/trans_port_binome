@@ -53,18 +53,20 @@ class ReservationController
     public function ajouter()
     {
         $data = Flight::request()->data;
-
-        $id_depart     = (int) ($data->id_depart ?? 0);
-        $id_client     = (int) ($data->id_client ?? 0);
-        $nombre_places = (int) ($data->nombre_places ?? 0);
-
-        if ($id_depart <= 0 || $id_client <= 0 || $nombre_places <= 0) {
-            Flight::halt(400, "Veuillez renseigner un départ, un client et un nombre de places valide.");
-            return;
+        $reservation = new ReservationModel(Flight::db());
+        $erreurs = $reservation->valider($data->getData());
+        if (!empty($erreurs)) {
+            Flight::render('reservation/formulaire.php', [
+                'erreurs' => $erreurs,
+                'donnees' => $data->getData()
+            ]);
         }
+        
+        $id_depart     = (int) $data->id_depart;
+        $id_client     = (int) $data->id_client;
+        $nombre_places = (int) $data->nombre_places;
 
         try {
-            $reservation = new ReservationModel(Flight::db());
             $id_reservation = $reservation->ajouterReservation(
                 $id_client,
                 $id_depart,
