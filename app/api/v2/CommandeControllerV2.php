@@ -17,7 +17,7 @@ class CommandeControllerV2
             'erreur' => [
                 'code' => $code,
                 'message' => $message,
-                'champs' => $champs
+                'champs' => (object) $champs
             ]
         ], $status);
     }
@@ -53,10 +53,6 @@ class CommandeControllerV2
             ]
         ]);
     }
-
-    /**
-     * Lire une réservation
-     */
     public static function lire($id): void
     {
         $model = new ReservationModel(Flight::db());
@@ -76,6 +72,61 @@ class CommandeControllerV2
         Flight::json([
             'data' => CommandePresenterV2::presenter($reservation)
         ]);
+    }
+
+    public static function creer(): void
+    {
+        $model = new ReservationModel(Flight::db());
+
+        // Récupérer les données JSON
+        $data = json_decode(file_get_contents('php://input'), true);
+
+        if (!is_array($data)) {
+            self::erreur(
+                'INVALID_JSON',
+                'Le contenu JSON est invalide.',
+                [],
+                400
+            );
+            return;
+        }
+
+        // Valider les données
+        $erreurs = $model->valider($data);
+
+        if (!empty($erreurs)) {
+            self::erreur(
+                'VALIDATION',
+                'Les données envoyées sont invalides.',
+                $erreurs,
+                422
+            );
+            return;
+        }
+
+        try {
+            $id = $model->ajouterReservation(
+                (int) $data['id_client'],
+                (int) $data['id_depart'],
+                (int) $data['nombre_places'],
+                $data['date_reservation']
+            );
+
+            Flight::json([
+                'data' => [
+                    'id' => $id,
+                    'message' => 'Réservation créée avec succès.'
+                ]
+            ], 201);
+
+        } catch (\Throwable $e) {
+            self::erreur(
+                'CREATION_FAILED',
+                $e->getMessage(),
+                [],
+                400
+            );
+        }
     }
 }
 

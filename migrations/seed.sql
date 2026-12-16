@@ -65,19 +65,19 @@ INSERT INTO depart (id_vehicule, id_itineraire,id_categorie, date_depart) VALUES
 
 -- Réservations de test
 INSERT INTO reservation
-(id_client, id_depart, nombre_places, date_reservation) VALUES
+(id_client,id_statut, id_depart, nombre_places, date_reservation) VALUES
 
 -- Réservations de Miaro (id_client = 1)
-(1, 1, 2, '2026-12-18 10:00:00'),
-(1, 2, 1, '2026-12-18 11:00:00'),
-(1, 4, 3, '2026-12-18 14:00:00'),
-(1, 7, 2, '2026-12-19 08:00:00'),
+(1,1, 1, 2, '2026-12-18 10:00:00'),
+(1,2, 2, 1, '2026-12-18 11:00:00'),
+(1,1, 4, 3, '2026-12-18 14:00:00'),
+(1,2, 7, 2, '2026-12-19 08:00:00'),
 
 -- Réservations de Izaia (id_client = 2)
-(2, 1, 1, '2026-12-18 12:00:00'),
-(2, 3, 2, '2026-12-19 09:00:00'),
-(2, 5, 4, '2026-12-19 10:00:00'),
-(2, 8, 2, '2026-12-19 11:00:00');
+(2,1, 1, 1, '2026-12-18 12:00:00'),
+(2,2, 3, 2, '2026-12-19 09:00:00'),
+(2,1, 5, 4, '2026-12-19 10:00:00'),
+(2,2, 8, 2, '2026-12-19 11:00:00');
 
 
 -- Les 03 roles: ('admin', 'gestionnaire', 'employe')

@@ -2,8 +2,8 @@
 
 namespace App\Model;
 
-use Database;
 use PDO;
+use App\Model\Database;
 
 class ReservationModel
 {
@@ -277,57 +277,98 @@ class ReservationModel
             nombre_places INTEGER NOT NULL CHECK (nombre_places > 0),
         */
 
-        if (!isset($data['id_client']) || (int) ($data['id_client']) < 0)
-            $erreurs['id_client'] = "L'ID du client est obligatoire et doit etre positif";
-        if (!isset($data['id_depart']) || (int) ($data['id_depart']) < 0)
-            $erreurs['id_depart'] = "ID du depart est obligatoire et doit etre positif";
-        if (!isset($data['nombre_places']) || (int) ($data['nombre_places']) < 0)
-            $erreurs['nombre_places'] = "Le nombre de places doit etre un entier positif";
+        if (!isset($data['id_client']) || (int) $data['id_client'] <= 0) {
+            $erreurs['id_client'] = "L'ID du client doit être positif.";
+        }
+
+        if (!isset($data['id_depart']) || (int) $data['id_depart'] <= 0) {
+            $erreurs['id_depart'] = "L'ID du départ doit être positif.";
+        }
+
+        if (!isset($data['nombre_places']) || (int) $data['nombre_places'] <= 0) {
+            $erreurs['nombre_places'] = "Le nombre de places doit être supérieur à zéro.";
+        }
 
         return $erreurs;
     }
 
-    public static function lister(?string $statut = null, ?int $limite = null, int $decalage = 0): array
+    public function lister(?string $statut = null, ?int $limite = null, int $decalage = 0): array
     {
-        $db = Database::getConnection();
+        $sql = "
+        SELECT
+            r.id_reservation AS id,
+            c.nom AS client,
+            r.nombre_places,
 
-        $sql = "SELECT * FROM reservation WHERE 1=1";
+            (
+                SELECT h.prix_unitaire
+                FROM historique_prix_itineraire h
+                WHERE h.id_itineraire = d.id_itineraire
+                  AND h.id_categorie = d.id_categorie
+                  AND h.date_application <= d.date_depart
+                ORDER BY h.date_application DESC
+                LIMIT 1
+            ) * r.nombre_places AS montant,
+
+            s.libelle AS statut,
+            r.date_reservation AS date_cmd
+
+        FROM reservation r
+
+        JOIN client c ON c.id_client = r.id_client
+        JOIN depart d ON d.id_depart = r.id_depart
+        JOIN statut s ON s.id_statut = r.id_statut
+
+        WHERE 1 = 1
+    ";
+
         $params = [];
 
         if ($statut !== null) {
-            $sql .= " AND statut = :statut";
+            $sql .= " AND s.libelle = :statut";
             $params['statut'] = $statut;
         }
 
+        $sql .= " ORDER BY r.id_reservation DESC";
+
         if ($limite !== null) {
             $sql .= " LIMIT :limite OFFSET :decalage";
-
-            $params['limite'] = $limite;
-            $params['decalage'] = $decalage;
         }
 
-        $stmt = $db->prepare($sql);
+        $stmt = $this->db->prepare($sql);
 
-        $stmt->execute($params);
+        foreach ($params as $key => $value) {
+            $stmt->bindValue(":$key", $value);
+        }
+
+        if ($limite !== null) {
+            $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
+            $stmt->bindValue(':decalage', $decalage, PDO::PARAM_INT);
+        }
+
+        $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public static function compter(?string $statut = null): int
-    {
-        $db = Database::getConnection();
+    public function compter(?string $statut = null): int
+{
+    $sql = "
+        SELECT COUNT(*)
+        FROM reservation r
+        JOIN statut s ON s.id_statut = r.id_statut
+    ";
 
-        $sql = "SELECT COUNT(*) FROM reservation";
-        $params = [];
+    $params = [];
 
-        if ($statut !== null) {
-            $sql .= " WHERE statut = :statut";
-            $params['statut'] = $statut;
-        }
-
-        $stmt = $db->prepare($sql);
-        $stmt->execute($params);
-
-        return (int) $stmt->fetchColumn();
+    if ($statut !== null) {
+        $sql .= " WHERE LOWER(s.libelle) = LOWER(:statut)";
+        $params['statut'] = $statut;
     }
+
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute($params);
+
+    return (int) $stmt->fetchColumn();
+}
 }

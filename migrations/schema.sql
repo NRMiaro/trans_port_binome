@@ -31,7 +31,10 @@ CREATE TABLE vehicule (
     libelle VARCHAR(50) NOT NULL,
     nombre_place INTEGER NOT NULL CHECK (nombre_place > 0)
 );
-
+CREATE TABLE statut(
+    id_statut INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle VARCHAR(20)
+);
 CREATE TABLE itineraire (
     id_itineraire INTEGER PRIMARY KEY AUTOINCREMENT,
     id_lieu_depart INTEGER NOT NULL,
@@ -97,10 +100,7 @@ CREATE TABLE categorie(
 );
 
 
-CREATE TABLE statut(
-    id_statut INTEGER PRIMARY KEY AUTOINCREMENT,
-    libelle VARCHAR(20)
-);
+
 -- view pour les noms de lieux des itineraires
 CREATE view v_lieux_itineraire as
 SELECT i.id_itineraire as id_itineraire, l1.libelle as lieu_depart, l2.libelle as lieu_arrivee FROM itineraire i 
@@ -220,4 +220,32 @@ CREATE TABLE utilisateur (
     FOREIGN KEY (id_role) REFERENCES role(id)
 );
 
+CREATE VIEW v_montant_reservation AS
+SELECT
+    r.id_reservation,
+    c.nom AS client,
+    r.nombre_places,
 
+    (
+        SELECT h.prix_unitaire
+        FROM historique_prix_itineraire h
+        WHERE h.id_itineraire = d.id_itineraire
+          AND h.id_categorie = d.id_categorie
+          AND h.date_application <= d.date_depart
+        ORDER BY h.date_application DESC
+        LIMIT 1
+    ) * r.nombre_places AS montant,
+
+    s.libelle AS statut,
+    r.date_reservation AS date_cmd
+
+FROM reservation r
+
+JOIN client c
+    ON c.id_client = r.id_client
+
+JOIN depart d
+    ON d.id_depart = r.id_depart
+
+JOIN statut s
+    ON s.id_statut = r.id_statut;
