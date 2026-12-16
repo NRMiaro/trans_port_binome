@@ -3,6 +3,7 @@
 namespace App\api\v1;
 
 use App\Model\ReservationModel;
+use App\api\v1\CommandePresenterV1;
 use App\api\Reponse;
 use Flight;
 
@@ -12,7 +13,13 @@ class ReservationControllerV1
     {
         $model = new ReservationModel(Flight::db());
         $liste = $model->findAll();
-        Flight::json($liste);
+        $resultat = array_map(
+        [CommandePresenterV1::class, 'presenter'],
+        $liste
+    );
+
+    Flight::json($resultat);
+
     }
 
 
